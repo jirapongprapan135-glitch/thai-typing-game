@@ -18,7 +18,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #070b14;
+      background: #050811;
       color: #f8fafc;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       touch-action: manipulation;
@@ -30,17 +30,16 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: radial-gradient(circle at 50% 20%, #111a33 0%, #070b14 85%);
+      background: radial-gradient(circle at 50% 25%, #162244 0%, #090e1c 55%, #050811 100%);
     }
 
-    /* HUD ด้านบน */
     #hud {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 10px 14px;
       background: rgba(15, 23, 42, 0.92);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
       z-index: 10;
       gap: 8px;
       flex-wrap: wrap;
@@ -49,12 +48,12 @@
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .badge {
-      background: rgba(30, 41, 59, 0.9);
+      background: rgba(30, 41, 59, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.25);
       padding: 4px 10px;
       border-radius: 8px;
@@ -66,22 +65,21 @@
       color: #38bdf8;
     }
 
-    #btn-menu {
+    .icon-btn {
       background: #334155;
       color: #f8fafc;
       border: 1px solid #475569;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    #btn-menu:active {
+    .icon-btn:active {
       background: #475569;
     }
 
-    /* พื้นที่เล่นเกม */
     #game-area {
       position: relative;
       flex: 1;
@@ -95,7 +93,6 @@
       height: 100%;
     }
 
-    /* แถบพิมพ์ด้านล่าง (รองรับมือถือเต็มรูปแบบ) */
     #input-bar {
       display: flex;
       align-items: center;
@@ -136,11 +133,10 @@
       white-space: nowrap;
     }
 
-    /* หน้าจอเมนู / จบเกม */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 11, 20, 0.92);
+      background: rgba(5, 8, 17, 0.92);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
@@ -161,7 +157,7 @@
       padding: 20px;
       width: 100%;
       max-width: 460px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .card h1 {
@@ -271,23 +267,23 @@
 </head>
 <body>
   <div id="app">
-    <!-- แถบสถานะด้านบน -->
     <div id="hud">
       <div class="hud-group">
         <div class="badge">คะแนน: <span id="hud-score">0</span></div>
         <div class="badge" id="hud-hp-box">พลังชีวิต: <span id="hud-hp">5</span></div>
         <div class="badge" id="hud-time-box" style="display:none;">เวลา: <span id="hud-time">60</span>s</div>
-        <div class="badge">ทำลายแล้ว: <span id="hud-kills">0</span></div>
+        <div class="badge">ทำลาย: <span id="hud-kills">0</span></div>
       </div>
-      <button id="btn-menu" type="button">เมนูหลัก</button>
+      <div class="hud-group">
+        <button id="btn-sound" class="icon-btn" type="button">🔊 เสียง</button>
+        <button id="btn-menu" class="icon-btn" type="button">เมนู</button>
+      </div>
     </div>
 
-    <!-- พื้นที่แคนวาส -->
     <div id="game-area">
       <canvas id="game-canvas"></canvas>
     </div>
 
-    <!-- ช่องพิมพ์สำหรับมือถือและคอม -->
     <div id="input-bar">
       <input
         type="text"
@@ -301,7 +297,6 @@
       <button id="btn-focus" type="button">เปิดคีย์บอร์ด</button>
     </div>
 
-    <!-- หน้าเมนูหลัก -->
     <div id="menu-overlay" class="overlay">
       <div class="card">
         <h1>🚀 Thai Typing Shooter</h1>
@@ -347,7 +342,6 @@
       </div>
     </div>
 
-    <!-- หน้าสรุปผลจบเกม -->
     <div id="gameover-overlay" class="overlay hidden">
       <div class="card">
         <h1 id="gameover-title">💥 จบเกมแล้ว!</h1>
@@ -378,7 +372,6 @@
   </div>
 
   <script>
-    // คลังคำศัพท์ภาษาไทย
     const WORDS = {
       easy: [
         "กา", "ตา", "มา", "นา", "ขา", "ยา", "ดี", "มี", "สี", "ปี",
@@ -403,9 +396,11 @@
       ]
     };
 
-    // ระบบเสียงเบื้องต้น (Web Audio API)
     let audioCtx = null;
+    let soundEnabled = true;
+
     function playBeep(freq, duration, type = "sine", vol = 0.08) {
+      if (!soundEnabled) return;
       try {
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
@@ -428,7 +423,6 @@
       } catch (e) {}
     }
 
-    // ตัวแปร DOM
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
     const typingInput = document.getElementById("typing-input");
@@ -441,8 +435,8 @@
     const hudTime = document.getElementById("hud-time");
     const hudTimeBox = document.getElementById("hud-time-box");
     const hudKills = document.getElementById("hud-kills");
+    const btnSound = document.getElementById("btn-sound");
 
-    // สถานะเกม
     let selectedMode = "normal";
     let selectedDiff = "all";
     let isPlaying = false;
@@ -456,20 +450,38 @@
     let enemies = [];
     let lasers = [];
     let particles = [];
+    let popups = [];
+    let stars = [];
     let spawnTimer = 0;
     let lastTimestamp = 0;
     let secondAccum = 0;
+    let shakeTimer = 0;
 
-    // ปรับขนาด Canvas
+    function initStars() {
+      stars = Array.from({ length: 45 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 0.8 + Math.random() * 1.8,
+        speed: 12 + Math.random() * 28,
+        alpha: 0.25 + Math.random() * 0.65
+      }));
+    }
+
     function resizeCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
       canvas.width = rect.width;
       canvas.height = rect.height;
+      initStars();
     }
+
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    // เลือกโหมดและความยาก (รองรับทั้ง click และ touch)
+    btnSound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      btnSound.textContent = soundEnabled ? "🔊 เสียง" : "🔇 ปิดเสียง";
+    });
+
     document.querySelectorAll("#mode-group .option-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#mode-group .option-btn").forEach((b) => b.classList.remove("active"));
@@ -486,19 +498,16 @@
       });
     });
 
-    // ปุ่มเปิดคีย์บอร์ด
     document.getElementById("btn-focus").addEventListener("click", () => {
       typingInput.focus();
     });
 
-    // ปุ่มเมนูหลัก
     document.getElementById("btn-menu").addEventListener("click", () => {
       isPlaying = false;
       gameoverOverlay.classList.add("hidden");
       menuOverlay.classList.remove("hidden");
     });
 
-    // ปุ่มเริ่มเกม / เล่นใหม่
     document.getElementById("btn-start").addEventListener("click", startGame);
     document.getElementById("btn-restart").addEventListener("click", startGame);
 
@@ -524,24 +533,27 @@
         word,
         x,
         y: -25,
-        speed: baseSpeed + Math.random() * 14,
-        color: "#38bdf8"
+        speed: baseSpeed + Math.random() * 14
       });
     }
 
     function createExplosion(x, y, color = "#38bdf8") {
-      for (let i = 0; i < 14; i++) {
-        const angle = (Math.PI * 2 * i) / 14;
-        const speed = 60 + Math.random() * 120;
+      for (let i = 0; i < 18; i++) {
+        const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.2;
+        const speed = 65 + Math.random() * 140;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          life: 0.45,
+          life: 0.5,
           color
         });
       }
+    }
+
+    function addPopup(x, y, text, color = "#4ade80") {
+      popups.push({ x, y, text, color, life: 0.8 });
     }
 
     function updateHUD() {
@@ -555,7 +567,7 @@
     }
 
     function startGame() {
-      resizeCanvas();
+          resizeCanvas();
       score = 0;
       hp = 5;
       kills = 0;
@@ -564,8 +576,10 @@
       enemies = [];
       lasers = [];
       particles = [];
+      popups = [];
       spawnTimer = 0;
       secondAccum = 0;
+      shakeTimer = 0;
       startTime = Date.now();
       isPlaying = true;
 
@@ -595,13 +609,11 @@
       playBeep(180, 0.35, "sawtooth", 0.1);
     }
 
-    // ตรวจสอบการพิมพ์ผ่าน input (รองรับคีย์บอร์ดภาษาไทยบนมือถือทุกยี่ห้อ)
     typingInput.addEventListener("input", () => {
       if (!isPlaying) return;
       const typed = typingInput.value.trim();
       if (!typed) return;
 
-      // ค้นหาศัตรูที่ตรงกับคำที่พิมพ์ทั้งหมด (เลือกตัวที่อยู่ต่ำสุดก่อน)
       let matchedIndex = -1;
       let lowestY = -Infinity;
 
@@ -614,16 +626,19 @@
 
       if (matchedIndex !== -1) {
         const target = enemies[matchedIndex];
+        const gained = target.word.length * 10;
+
         lasers.push({
           x1: canvas.width / 2,
-          y1: canvas.height - 24,
+          y1: canvas.height - 28,
           x2: target.x,
           y2: target.y,
-          life: 0.18
+          life: 0.22
         });
         createExplosion(target.x, target.y, "#38bdf8");
+        addPopup(target.x, target.y - 10, `+${gained}`, "#4ade80");
 
-        score += target.word.length * 10;
+        score += gained;
         kills += 1;
         totalChars += target.word.length;
         enemies.splice(matchedIndex, 1);
@@ -644,7 +659,6 @@
       const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
       lastTimestamp = timestamp;
 
-      // นับเวลาโหมดจับเวลา
       if (selectedMode === "timed") {
         secondAccum += dt;
         if (secondAccum >= 1) {
@@ -658,7 +672,6 @@
         }
       }
 
-      // ปล่อยคำศัพท์ใหม่
       spawnTimer += dt;
       const interval = Math.max(1.1, 2.5 - kills * 0.04);
       if (spawnTimer >= interval) {
@@ -666,37 +679,62 @@
         spawnEnemy();
       }
 
-      // เคลียร์หน้าจอ
+      ctx.save();
+      if (shakeTimer > 0) {
+        shakeTimer -= dt;
+        const mag = 6;
+        ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
+      }
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // วาดฐานยิงด้านล่าง
+      // ดาวในฉากหลัง
+      for (const s of stars) {
+        s.y += s.speed * dt;
+        if (s.y > canvas.height) {
+          s.y = 0;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.fillStyle = `rgba(226, 232, 240, ${s.alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // ยานรบด้านล่าง
       const shipX = canvas.width / 2;
-      const shipY = canvas.height - 20;
+      const shipY = canvas.height - 24;
       ctx.fillStyle = "#38bdf8";
       ctx.beginPath();
-      ctx.moveTo(shipX, shipY - 18);
-      ctx.lineTo(shipX - 16, shipY + 10);
-      ctx.lineTo(shipX + 16, shipY + 10);
+      ctx.moveTo(shipX, shipY - 22);
+      ctx.lineTo(shipX - 18, shipY + 12);
+      ctx.lineTo(shipX, shipY + 5);
+      ctx.lineTo(shipX + 18, shipY + 12);
       ctx.closePath();
       ctx.fill();
 
-      // วาดเลเซอร์
-         for (let i = lasers.length - 1; i >= 0; i--) {
+      ctx.fillStyle = "#bae6fd";
+      ctx.beginPath();
+      ctx.arc(shipX, shipY - 3, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // ลำแสงเลเซอร์
+      for (let i = lasers.length - 1; i >= 0; i--) {
         const l = lasers[i];
         l.life -= dt;
         if (l.life <= 0) {
           lasers.splice(i, 1);
           continue;
         }
-        ctx.strokeStyle = `rgba(56, 189, 248, ${l.life * 5})`;
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = `rgba(125, 211, 252, ${Math.min(1, l.life * 4.5)})`;
+        ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(l.x1, l.y1);
         ctx.lineTo(l.x2, l.y2);
         ctx.stroke();
       }
 
-      // วาดเอฟเฟกต์ระเบิด
+      // สะเก็ดระเบิด
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx * dt;
@@ -709,12 +747,12 @@
         ctx.fillStyle = p.color;
         ctx.globalAlpha = Math.max(0, p.life * 2);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
       }
 
-      // อัปเดตและวาดคำศัพท์ศัตรู
+      // คำศัพท์ตกและกล่องศัตรู
       const currentTyped = typingInput.value.trim();
       ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
       ctx.textAlign = "center";
@@ -723,16 +761,18 @@
         const e = enemies[i];
         e.y += e.speed * dt;
 
-        // เช็กว่าตกถึงพื้นล่างหรือยัง
-        if (e.y >= canvas.height - 28) {
+        if (e.y >= canvas.height - 34) {
           enemies.splice(i, 1);
-          createExplosion(e.x, canvas.height - 28, "#ef4444");
+          createExplosion(e.x, canvas.height - 34, "#ef4444");
+          addPopup(e.x, canvas.height - 46, "-1 HP", "#f87171");
+          shakeTimer = 0.25;
           playBeep(150, 0.2, "sawtooth", 0.08);
 
           if (selectedMode === "normal") {
             hp -= 1;
             updateHUD();
             if (hp <= 0) {
+              ctx.restore();
               endGame("ฐานป้องกันถูกทำลายแล้ว!");
               return;
             }
@@ -740,13 +780,12 @@
           continue;
         }
 
-        // กล่องคำศัพท์
         const textWidth = ctx.measureText(e.word).width;
         const boxW = textWidth + 24;
         const boxH = 34;
         const isMatching = currentTyped.length > 0 && e.word.startsWith(currentTyped);
 
-        ctx.fillStyle = isMatching ? "rgba(14, 165, 233, 0.35)" : "rgba(15, 23, 42, 0.88)";
+        ctx.fillStyle = isMatching ? "rgba(14, 165, 233, 0.35)" : "rgba(15, 23, 42, 0.9)";
         ctx.strokeStyle = isMatching ? "#facc15" : "#38bdf8";
         ctx.lineWidth = isMatching ? 2.5 : 1.5;
 
@@ -755,7 +794,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // ข้อความคำศัพท์ (ไฮไลต์ส่วนที่พิมพ์ตรงแล้วเป็นสีเหลือง)
         if (isMatching) {
           const matchedPart = e.word.slice(0, currentTyped.length);
           const restPart = e.word.slice(currentTyped.length);
@@ -776,6 +814,23 @@
         }
       }
 
+      // ตัวเลขเด้งคะแนน / แจ้งเตือน
+      ctx.font = "bold 16px 'Segoe UI', Tahoma, sans-serif";
+      for (let i = popups.length - 1; i >= 0; i--) {
+        const pop = popups[i];
+        pop.y -= 35 * dt;
+        pop.life -= dt;
+        if (pop.life <= 0) {
+          popups.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = pop.color;
+        ctx.globalAlpha = Math.min(1, pop.life * 1.5);
+        ctx.fillText(pop.text, pop.x, pop.y);
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.restore();
       requestAnimationFrame(gameLoop);
     }
   </script>
