@@ -604,6 +604,10 @@
 /* =========================================================
          3. ระบบเสียง Web Audio API (ไม่ต้องใช้ไฟล์เสียงภายนอก)
          ========================================================= */
+      window.onerror = function(msg, url, line) {
+  alert('Error: ' + msg + ' at line ' + line);
+};
+      
       let audioCtx = null;
       let soundEnabled = true;
 
