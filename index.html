@@ -30,34 +30,34 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: radial-gradient(circle at 50% 25%, #162244 0%, #090e1c 55%, #050811 100%);
+      background: #060912;
     }
 
     #hud {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      background: rgba(15, 23, 42, 0.92);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 8px 12px;
+      background: rgba(15, 20, 34, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       z-index: 10;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .badge {
       background: rgba(30, 41, 59, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.25);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 13px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
       font-weight: 600;
     }
 
@@ -73,9 +73,9 @@
       background: #334155;
       color: #f8fafc;
       border: 1px solid #475569;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 13px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -86,9 +86,10 @@
 
     #game-area {
       position: relative;
-      flex: 1;
+      flex: 1.15;
       width: 100%;
       overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #141c33 0%, #070b14 80%);
     }
 
     canvas {
@@ -97,48 +98,120 @@
       height: 100%;
     }
 
-    #input-bar {
+    #touch-keyboard-panel {
+      flex: 0.95;
+      min-height: 215px;
+      background: #eef1f6;
+      color: #1e293b;
+      border-top: 2px solid #cbd5e1;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      background: rgba(15, 23, 42, 0.96);
-      border-top: 1px solid rgba(56, 189, 248, 0.3);
+      flex-direction: column;
+      padding: 6px 8px 8px;
       z-index: 15;
     }
 
-    #typing-input {
+    .ready-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+
+    .ready-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f46e5;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ready-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8b5cf6;
+      display: inline-block;
+    }
+
+    .typed-preview {
       flex: 1;
-      background: #1e293b;
-      color: #ffffff;
-      border: 2px solid #38bdf8;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 18px;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    #typing-input::placeholder {
-      color: #94a3b8;
-      font-size: 14px;
-    }
-
-    .bar-btn {
-      background: #0284c7;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 600;
+    .mini-action {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .bar-btn.clear-btn {
-      background: #475569;
+    .kb-rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .kb-row {
+      display: flex;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .key-btn {
+      flex: 1;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .key-btn:active, .key-btn.pressed {
+      background: #c7d2fe;
+      transform: translateY(1px);
+    }
+
+    .key-btn.wide {
+      flex: 1.5;
+      background: #e2e8f0;
+      font-size: 11px;
+    }
+
+    .key-btn.space {
+      flex: 4.5;
+      background: #f8fafc;
+      font-size: 11px;
+      color: #475569;
     }
 
     .overlay {
@@ -169,7 +242,7 @@
     }
 
     .card h1 {
-      font-size: 24px;
+      font-size: 23px;
       text-align: center;
       color: #38bdf8;
       margin-bottom: 6px;
@@ -179,7 +252,7 @@
       text-align: center;
       color: #94a3b8;
       font-size: 13px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-title {
@@ -210,7 +283,6 @@
       padding: 10px 8px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .option-btn .title {
@@ -229,7 +301,6 @@
     .option-btn.active {
       background: rgba(14, 165, 233, 0.18);
       border-color: #38bdf8;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
 
     .start-btn {
@@ -243,11 +314,6 @@
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
-    }
-
-    .start-btn:active {
-      transform: scale(0.98);
     }
 
     .stats-box {
@@ -273,19 +339,19 @@
     }
   </style>
 </head>
-
 <body>
   <div id="app">
     <div id="hud">
       <div class="hud-group">
         <div class="badge">คะแนน: <span id="hud-score">0</span></div>
         <div class="badge combo-badge">คอมโบ: <span id="hud-combo">x1</span></div>
-        <div class="badge" id="hud-hp-box">พลังชีวิต: <span id="hud-hp">5</span></div>
+        <div class="badge">Wave <span id="hud-wave">1</span></div>
+        <div class="badge">ทำลาย <span id="hud-kills">0</span></div>
+        <div class="badge" id="hud-hp-box">HP: <span id="hud-hp">5</span></div>
         <div class="badge" id="hud-time-box" style="display:none;">เวลา: <span id="hud-time">60</span>s</div>
-        <div class="badge">ทำลาย: <span id="hud-kills">0</span></div>
       </div>
       <div class="hud-group">
-        <button id="btn-sound" class="icon-btn" type="button">🔊 เสียง</button>
+        <button id="btn-sound" class="icon-btn" type="button">🔊</button>
         <button id="btn-menu" class="icon-btn" type="button">เมนู</button>
       </div>
     </div>
@@ -294,30 +360,88 @@
       <canvas id="game-canvas"></canvas>
     </div>
 
-    <div id="input-bar">
-      <input
-        type="text"
-        id="typing-input"
-        placeholder="แตะที่นี่แล้วพิมพ์คำศัพท์ที่ตกลงมา..."
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="off"
-        spellcheck="false"
-      />
-      <button id="btn-clear" class="bar-btn clear-btn" type="button">ลบ</button>
-      <button id="btn-focus" class="bar-btn" type="button">คีย์บอร์ด</button>
+    <div id="touch-keyboard-panel">
+      <div class="ready-bar">
+        <div class="ready-pill"><span class="dot"></span> พร้อมพิมพ์</div>
+        <div class="typed-preview">
+          <span id="typed-display" style="color:#4f46e5;"></span>
+          <button id="btn-clear" class="mini-action" type="button">ลบ</button>
+        </div>
+      </div>
+
+      <div class="kb-rows" id="thai-kb">
+        <div class="kb-row">
+          <button type="button" class="key-btn" data-char="ๆ">ๆ</button>
+          <button type="button" class="key-btn" data-char="ไ">ไ</button>
+          <button type="button" class="key-btn" data-char="ำ">ำ</button>
+          <button type="button" class="key-btn" data-char="พ">พ</button>
+          <button type="button" class="key-btn" data-char="ะ">ะ</button>
+          <button type="button" class="key-btn" data-char="ั">ั</button>
+          <button type="button" class="key-btn" data-char="ี">ี</button>
+          <button type="button" class="key-btn" data-char="ร">ร</button>
+          <button type="button" class="key-btn" data-char="น">น</button>
+          <button type="button" class="key-btn" data-char="ย">ย</button>
+          <button type="button" class="key-btn" data-char="บ">บ</button>
+          <button type="button" class="key-btn" data-char="ล">ล</button>
+        </div>
+        <div class="kb-row">
+          <button type="button" class="key-btn" data-char="ฟ">ฟ</button>
+          <button type="button" class="key-btn" data-char="ห">ห</button>
+          <button type="button" class="key-btn" data-char="ก">ก</button>
+          <button type="button" class="key-btn" data-char="ด">ด</button>
+          <button type="button" class="key-btn" data-char="เ">เ</button>
+          <button type="button" class="key-btn" data-char="้">้</button>
+          <button type="button" class="key-btn" data-char="่">่</button>
+          <button type="button" class="key-btn" data-char="า">า</button>
+          <button type="button" class="key-btn" data-char="ส">ส</button>
+          <button type="button" class="key-btn" data-char="ว">ว</button>
+          <button type="button" class="key-btn" data-char="ง">ง</button>
+          <button type="button" class="key-btn wide" id="key-back">⌫</button>
+        </div>
+        <div class="kb-row">
+          <button type="button" class="key-btn wide" id="key-shift">Shift</button>
+          <button type="button" class="key-btn" data-char="ผ">ผ</button>
+          <button type="button" class="key-btn" data-char="ป">ป</button>
+          <button type="button" class="key-btn" data-char="แ">แ</button>
+          <button type="button" class="key-btn" data-char="อ">อ</button>
+          <button type="button" class="key-btn" data-char="ิ">ิ</button>
+          <button type="button" class="key-btn" data-char="ื">ื</button>
+          <button type="button" class="key-btn" data-char="ท">ท</button>
+          <button type="button" class="key-btn" data-char="ม">ม</button>
+          <button type="button" class="key-btn" data-char="ใ">ใ</button>
+          <button type="button" class="key-btn" data-char="ฝ">ฝ</button>
+        </div>
+        <div class="kb-row">
+          <button type="button" class="key-btn" data-char="ค">ค</button>
+          <button type="button" class="key-btn" data-char="ต">ต</button>
+          <button type="button" class="key-btn" data-char="จ">จ</button>
+          <button type="button" class="key-btn" data-char="ข">ข</button>
+          <button type="button" class="key-btn" data-char="ช">ช</button>
+          <button type="button" class="key-btn" data-char="ศ">ศ</button>
+          <button type="button" class="key-btn" data-char="ซ">ซ</button>
+          <button type="button" class="key-btn" data-char="ญ">ญ</button>
+          <button type="button" class="key-btn" data-char="ถ">ถ</button>
+          <button type="button" class="key-btn" data-char="ภ">ภ</button>
+          <button type="button" class="key-btn" data-char="ถ">ถ</button>
+        </div>
+        <div class="kb-row">
+          <button type="button" class="key-btn wide" id="key-more">วรรณยุกต์</button>
+          <button type="button" class="key-btn space" id="key-space">เว้นวรรค (Space)</button>
+          <button type="button" class="key-btn wide" data-char="ู">ู</button>
+        </div>
+      </div>
     </div>
 
     <div id="menu-overlay" class="overlay">
       <div class="card">
-        <h1>🚀 Thai Typing Shooter</h1>
-        <p class="subtitle">ฝึกพิมพ์สัมผัสภาษาไทย เล่นได้ทั้งมือถือและคอมพิวเตอร์</p>
+        <h1>🛸 Thai Typing Shooter</h1>
+        <p class="subtitle">ขับยานอวกาศยิงยานศัตรูด้วยคำศัพท์ภาษาไทย</p>
 
         <div class="section-title">1. เลือกโหมดการเล่น</div>
         <div class="grid-3" id="mode-group">
           <button type="button" class="option-btn active" data-mode="normal">
             <span class="title">⚔️ โหมดปกติ</span>
-            <span class="desc">ป้องกันฐาน 5 HP</span>
+            <span class="desc">ป้องกันยาน 5 HP</span>
           </button>
           <button type="button" class="option-btn" data-mode="practice">
             <span class="title">🎯 ฝึกพิมพ์ชิล</span>
@@ -341,11 +465,11 @@
           </button>
           <button type="button" class="option-btn" data-diff="medium">
             <span class="title">⚡ ปานกลาง</span>
-            <span class="desc">วรรณยุกต์ครบ</span>
+            <span class="desc">คำทั่วไป วรรณยุกต์</span>
           </button>
           <button type="button" class="option-btn" data-diff="hard">
             <span class="title">🔥 ยาก</span>
-            <span class="desc">คำยาว + อักษรซับซ้อน</span>
+            <span class="desc">คำยาว ศัพท์เฉพาะ</span>
           </button>
         </div>
 
@@ -365,7 +489,7 @@
           </div>
           <div class="stat-item">
             <div class="val" id="end-kills">0</div>
-            <div class="lbl">คำที่พิมพ์สำเร็จ</div>
+            <div class="lbl">ทำลายแล้ว</div>
           </div>
           <div class="stat-item">
             <div class="val" id="end-chars">0</div>
@@ -385,30 +509,28 @@
   <script>
     const WORDS = {
       easy: [
-        "กา", "ตา", "มา", "นา", "ขา", "ยา", "ดี", "มี", "สี", "ปี",
-        "ดู", "ปู", "หู", "งู", "รู", "ใจ", "ไป", "ใน", "ใบ", "ใส",
-        "คน", "ฝน", "บน", "จน", "ทน", "กิน", "บิน", "ดิน", "หิน", "สิน",
-        "รัก", "พัก", "ตัก", "ผัก", "ชัก", "บ้าน", "ร้าน", "จาน", "งาน", "นาน",
-        "เดิน", "เกิน", "เงิน", "เชิญ", "เพลิน", "สวย", "รวย", "ช่วย", "ด้วย", "มวย",
-        "แมว", "แก้ว", "แล้ว", "แถว", "แนว", "น้ำ", "ช้ำ", "ย้ำ", "ล้ำ", "ซ้ำ"
+        "สำเร็จ", "ประชุม", "อิสระภาพ", "อิสรภาพ", "ความฝัน", "จุดยืน", "พร้อม", "เริ่ม", "บิน", "ดาว",
+        "งานดี", "ใจดี", "ไปมา", "ดูดี", "มือไว", "ตาไว", "ทำได้", "เรียน", "อ่าน", "เขียน",
+        "พิมพ์", "เกม", "คะแนน", "ฐาน", "เดิน", "วิ่ง", "ยิ้ม", "สู้ๆ", "เก่ง", "สุดยอด"
       ],
       medium: [
-        "โรงเรียน", "ความรู้", "ความสุข", "ความรัก", "ทำงาน", "กำลังใจ", "เพื่อนร่วมงาน", "ประเทศไทย", "ภาษาไทย", "ท่องเที่ยว",
-        "อาหารเช้า", "ออกกำลัง", "สุขภาพดี", "ธรรมชาติ", "ท้องทะเล", "ภูเขาสูง", "แสงแดด", "สายฝน", "ท้องฟ้า", "ดวงดาว",
-        "หนังสือ", "ดินสอ", "ปากกา", "สมุดโน้ต", "กระเป๋า", "นาฬิกา", "โทรศัพท์", "คอมพิวเตอร์", "อินเทอร์เน็ต", "หน้าต่าง",
-        "ประตูบ้าน", "ห้องนอน", "ห้องครัว", "สวนดอกไม้", "ต้นไม้ใหญ่", "ความพยายาม", "ความสำเร็จ", "อนาคต", "ปัจจุบัน", "อดีต",
-        "รอยยิ้ม", "เสียงหัวเราะ", "มิตรภาพ", "ครอบครัว", "พี่น้อง", "คุณครู", "นักเรียน", "นักศึกษา", "วิศวกร", "โปรแกรมเมอร์"
+        "สำเร็จลุล่วง", "ประชุมทีม", "พร้อมพิมพ์", "ฝึกพิมพ์สัมผัส", "ภาษาไทย", "คอมพิวเตอร์", "หน้าจอหลัก", "ระบบอัตโนมัติ", "ความพยายาม", "ความสำเร็จ",
+        "ทำงานร่วมกัน", "วางแผนงาน", "ตรวจสอบข้อมูล", "พัฒนาทักษะ", "แก้ไขปัญหา", "สื่อสารชัดเจน", "เป้าหมายชัด", "ก้าวหน้า", "มุ่งมั่น", "ตั้งใจจริง"
       ],
       hard: [
-        "อิเล็กทรอนิกส์", "เทคโนโลยี", "ประสิทธิภาพ", "ประสบการณ์", "รับผิดชอบ", "พัฒนาตนเอง", "สร้างสรรค์", "วิทยาศาสตร์", "คณิตศาสตร์", "ประวัติศาสตร์",
-        "สิ่งแวดล้อม", "เศรษฐกิจ", "อุตสาหกรรม", "การสื่อสาร", "ความปลอดภัย", "ความยุติธรรม", "ประชาธิปไตย", "เอกลักษณ์", "วัฒนธรรม", "ประเพณีไทย",
-        "อัตโนมัติ", "ไมโครคอนโทรลเลอร์", "วงจรไฟฟ้า", "พลังงานสะอาด", "ปัญญาประดิษฐ์", "ฐานข้อมูล", "อัลกอริทึม", "การเขียนโปรแกรม", "ระบบปฏิบัติการ", "เครือข่ายไร้สาย",
-        "ความสามัคคี", "เสียสละ", "กตัญญูกตเวที", "สุภาพเรียบร้อย", "ความอดทน", "มุ่งมั่นตั้งใจ", "วิเคราะห์ปัญหา", "แก้ไขสถานการณ์", "วางแผนงาน", "บริหารจัดการ"
+        "การบริหารจัดการ", "ประสิทธิภาพสูง", "เทคโนโลยีสารสนเทศ", "ระบบปฏิบัติการ", "การเขียนโปรแกรม", "วิศวกรรมซอฟต์แวร์", "ปัญญาประดิษฐ์", "ฐานข้อมูลขนาดใหญ่", "ความปลอดภัยไซเบอร์", "การวิเคราะห์ข้อมูล"
       ]
+    };
+
+    const SHIFT_MAP = {
+      "ๆ": "๑", "ไ": "๒", "ำ": "๓", "พ": "๔", "ะ": "ู", "ั": "฿", "ี": "๕", "ร": "๖", "น": "๗", "ย": "๘", "บ": "๙", "ล": "๐",
+      "ฟ": "ฤ", "ห": "ฆ", "ก": "ฏ", "ด": "โ", "เ": "ฌ", "้": "็", "่": "๋", "า": "ฑ", "ส": "ฆ", "ว": "ฒ", "ง": "ฯ",
+      "ผ": "๊", "ป": "ธ", "แ": "ำ", "อ": "ณ", "ิ": "์", "ื": "ื", "ท": "ฮ", "ม": "ษ", "ใ": "ฟ", "ฝ": "ฉ"
     };
 
     let audioCtx = null;
     let soundEnabled = true;
+    let shiftActive = false;
 
     function playBeep(freq, duration, type = "sine", vol = 0.08) {
       if (!soundEnabled) return;
@@ -436,26 +558,29 @@
 
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
-    const typingInput = document.getElementById("typing-input");
+    const typedDisplay = document.getElementById("typed-display");
     const menuOverlay = document.getElementById("menu-overlay");
     const gameoverOverlay = document.getElementById("gameover-overlay");
 
     const hudScore = document.getElementById("hud-score");
     const hudCombo = document.getElementById("hud-combo");
+    const hudWave = document.getElementById("hud-wave");
+    const hudKills = document.getElementById("hud-kills");
     const hudHp = document.getElementById("hud-hp");
     const hudHpBox = document.getElementById("hud-hp-box");
     const hudTime = document.getElementById("hud-time");
     const hudTimeBox = document.getElementById("hud-time-box");
-    const hudKills = document.getElementById("hud-kills");
     const btnSound = document.getElementById("btn-sound");
 
     let selectedMode = "normal";
     let selectedDiff = "all";
     let isPlaying = false;
+    let currentTyped = "";
     let score = 0;
     let combo = 0;
-    let hp = 5;
+    let wave = 1;
     let kills = 0;
+    let hp = 5;
     let totalChars = 0;
     let timeLeft = 60;
     let startTime = 0;
@@ -471,12 +596,12 @@
     let shakeTimer = 0;
 
     function initStars() {
-      stars = Array.from({ length: 55 }, () => ({
+      stars = Array.from({ length: 50 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 0.8 + Math.random() * 1.9,
-        speed: 14 + Math.random() * 32,
-        alpha: 0.25 + Math.random() * 0.7
+        r: 0.9 + Math.random() * 1.7,
+        speed: 10 + Math.random() * 22,
+        alpha: 0.3 + Math.random() * 0.7
       }));
     }
 
@@ -490,9 +615,71 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
+    function syncTypedUI() {
+      typedDisplay.textContent = currentTyped;
+    }
+
+    function pushChar(ch) {
+      if (!isPlaying) return;
+      currentTyped += ch;
+      syncTypedUI();
+      checkWordMatch();
+    }
+
+    document.querySelectorAll("#thai-kb .key-btn[data-char]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const base = btn.dataset.char;
+        const ch = shiftActive && SHIFT_MAP[base] ? SHIFT_MAP[base] : base;
+        if (shiftActive) {
+          shiftActive = false;
+          document.getElementById("key-shift").classList.remove("pressed");
+        }
+        pushChar(ch);
+      });
+    });
+
+    document.getElementById("key-shift").addEventListener("click", (e) => {
+      shiftActive = !shiftActive;
+      e.currentTarget.classList.toggle("pressed", shiftActive);
+    });
+
+    document.getElementById("key-back").addEventListener("click", () => {
+      if (!isPlaying) return;
+      currentTyped = currentTyped.slice(0, -1);
+      syncTypedUI();
+    });
+
+    document.getElementById("key-space").addEventListener("click", () => {
+      pushChar(" ");
+    });
+
+    document.getElementById("key-more").addEventListener("click", () => {
+      pushChar("่");
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      currentTyped = "";
+      syncTypedUI();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (!isPlaying) return;
+      if (e.key === "Backspace") {
+        currentTyped = currentTyped.slice(0, -1);
+        syncTypedUI();
+      } else if (e.key === "Escape") {
+        currentTyped = "";
+        syncTypedUI();
+      } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+        currentTyped += e.key;
+        syncTypedUI();
+        checkWordMatch();
+      }
+    });
+
     btnSound.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
-      btnSound.textContent = soundEnabled ? "🔊 เสียง" : "🔇 ปิดเสียง";
+      btnSound.textContent = soundEnabled ? "🔊" : "🔇";
     });
 
     document.querySelectorAll("#mode-group .option-btn").forEach((btn) => {
@@ -511,15 +698,6 @@
       });
     });
 
-    document.getElementById("btn-clear").addEventListener("click", () => {
-      typingInput.value = "";
-      typingInput.focus();
-    });
-
-    document.getElementById("btn-focus").addEventListener("click", () => {
-      typingInput.focus();
-    });
-
     document.getElementById("btn-menu").addEventListener("click", () => {
       isPlaying = false;
       gameoverOverlay.classList.add("hidden");
@@ -529,51 +707,52 @@
     document.getElementById("btn-start").addEventListener("click", startGame);
     document.getElementById("btn-restart").addEventListener("click", startGame);
 
-    function pickWordInfo() {
-      let tier = selectedDiff;
-      if (selectedDiff === "all") {
-        if (kills < 8) tier = "easy";
-        else if (kills < 20) tier = "medium";
-        else tier = "hard";
+    function pickWord() {
+      let pool = WORDS.easy;
+      if (selectedDiff === "medium") pool = WORDS.medium;
+      else if (selectedDiff === "hard") pool = WORDS.hard;
+      else if (selectedDiff === "all") {
+        if (wave >= 5) pool = WORDS.hard;
+        else if (wave >= 2) pool = WORDS.medium;
       }
-      const pool = WORDS[tier] || WORDS.easy;
-      const word = pool[Math.floor(Math.random() * pool.length)];
-      const isBonus = Math.random() < 0.16;
-      return { word, tier, isBonus };
+      return pool[Math.floor(Math.random() * pool.length)];
     }
 
     function spawnEnemy() {
-      const info = pickWordInfo();
-      const margin = 72;
+      const word = pickWord();
+      const margin = 58;
       const x = margin + Math.random() * Math.max(40, canvas.width - margin * 2);
-      const baseSpeed = 30 + Math.min(48, kills * 1.35);
+      const isBonus = Math.random() < 0.16;
+      const palette = ["#3b82f6", "#8b5cf6", "#ef4444"];
+      const color = isBonus ? "#ec4899" : palette[Math.floor(Math.random() * palette.length)];
+
       enemies.push({
-        word: info.word,
-        tier: info.tier,
-        isBonus: info.isBonus,
+        word,
         x,
-        y: -26,
-        speed: baseSpeed + Math.random() * 14
+        y: 44,
+        speed: 14 + wave * 2.1,
+        color,
+        isBonus
       });
     }
 
-    function createExplosion(x, y, color = "#38bdf8") {
-      for (let i = 0; i < 20; i++) {
-        const angle = (Math.PI * 2 * i) / 20 + Math.random() * 0.2;
-        const speed = 70 + Math.random() * 150;
+    function createExplosion(x, y, color) {
+      for (let i = 0; i < 18; i++) {
+        const angle = (Math.PI * 2 * i) / 18;
+        const speed = 60 + Math.random() * 110;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          life: 0.55,
+          life: 0.48,
           color
         });
       }
     }
 
     function addPopup(x, y, text, color = "#4ade80") {
-      popups.push({ x, y, text, color, life: 0.85 });
+      popups.push({ x, y, text, color, life: 0.8 });
     }
 
     function getComboMult() {
@@ -583,23 +762,77 @@
     function updateHUD() {
       hudScore.textContent = score;
       hudCombo.textContent = `x${getComboMult().toFixed(1).replace(/\.0$/, "")}`;
-      hudHp.textContent = hp;
+      hudWave.textContent = wave;
       hudKills.textContent = kills;
+      hudHp.textContent = hp;
       hudTime.textContent = timeLeft;
 
       hudHpBox.style.display = selectedMode === "normal" ? "block" : "none";
       hudTimeBox.style.display = selectedMode === "timed" ? "block" : "none";
     }
 
-    function startGame() {
+    function checkWordMatch() {
+      const clean = currentTyped.trim();
+      if (!clean) return;
 
-      resizeCanvas();
+      for (let i = 0; i < enemies.length; i++) {
+        if (enemies[i].word === clean) {
+          const target = enemies[i];
+          combo += 1;
+          const mult = getComboMult();
+          const gained = Math.round(target.word.length * 10 * mult) + (target.isBonus ? 50 : 0);
+
+          lasers.push({
+            x1: canvas.width / 2 - 8,
+            y1: canvas.height - 26,
+            x2: target.x,
+            y2: target.y,
+            life: 0.22
+          });
+          lasers.push({
+            x1: canvas.width / 2 + 8,
+            y1: canvas.height - 26,
+            x2: target.x,
+            y2: target.y,
+            life: 0.22
+          });
+
+          createExplosion(target.x, target.y, target.color);
+          addPopup(target.x, target.y - 18, target.isBonus ? `+${gained} โบนัส` : `+${gained}`, "#4ade80");
+
+          if (target.isBonus && selectedMode === "normal" && hp < 5) {
+            hp += 1;
+          }
+
+          score += gained;
+          kills += 1;
+          wave = 1 + Math.floor(kills / 8);
+          totalChars += target.word.length;
+          enemies.splice(i, 1);
+
+          currentTyped = "";
+          syncTypedUI();
+          updateHUD();
+          playBeep(650 + Math.min(350, combo * 30), 0.09, "triangle", 0.1);
+
+          if (enemies.length === 0) spawnEnemy();
+          return;
+        }
+      }
+    }
+
+    function startGame() {
+          resizeCanvas();
       score = 0;
       combo = 0;
-      hp = 5;
+      wave = 1;
       kills = 0;
+      hp = 5;
       totalChars = 0;
       timeLeft = 60;
+      currentTyped = "";
+      shiftActive = false;
+      document.getElementById("key-shift").classList.remove("pressed");
       enemies = [];
       lasers = [];
       particles = [];
@@ -610,13 +843,12 @@
       startTime = Date.now();
       isPlaying = true;
 
-      typingInput.value = "";
+      syncTypedUI();
       menuOverlay.classList.add("hidden");
       gameoverOverlay.classList.add("hidden");
       updateHUD();
       spawnEnemy();
 
-      setTimeout(() => typingInput.focus(), 50);
       lastTimestamp = performance.now();
       requestAnimationFrame(gameLoop);
     }
@@ -636,77 +868,102 @@
       playBeep(180, 0.35, "sawtooth", 0.1);
     }
 
-    typingInput.addEventListener("input", () => {
-      if (!isPlaying) return;
-      const typed = typingInput.value.trim();
-      if (!typed) return;
+    function drawPlayerShip(x, y, timeSec) {
+      ctx.save();
+      ctx.translate(x, y);
 
-      let matchedIndex = -1;
-      let lowestY = -Infinity;
+      // เปลวไอพ่นด้านท้าย
+      const flameLen = 8 + Math.sin(timeSec * 28) * 3;
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.moveTo(-5, 10);
+      ctx.lineTo(0, 10 + flameLen);
+      ctx.lineTo(5, 10);
+      ctx.closePath();
+      ctx.fill();
 
-      for (let i = 0; i < enemies.length; i++) {
-        if (enemies[i].word === typed && enemies[i].y > lowestY) {
-          lowestY = enemies[i].y;
-          matchedIndex = i;
-        }
-      }
+      // ปีกซ้าย-ขวา
+      ctx.fillStyle = "#0284c7";
+      ctx.beginPath();
+      ctx.moveTo(-6, -4);
+      ctx.lineTo(-22, 10);
+      ctx.lineTo(-6, 8);
+      ctx.closePath();
+      ctx.fill();
 
-      if (matchedIndex !== -1) {
-        const target = enemies[matchedIndex];
-        combo += 1;
-        const mult = getComboMult();
-        const bonusExtra = target.isBonus ? 50 : 0;
-        const gained = Math.round(target.word.length * 10 * mult) + bonusExtra;
+      ctx.beginPath();
+      ctx.moveTo(6, -4);
+      ctx.lineTo(22, 10);
+      ctx.lineTo(6, 8);
+      ctx.closePath();
+      ctx.fill();
 
-        lasers.push({
-          x1: canvas.width / 2 - 10,
-          y1: canvas.height - 26,
-          x2: target.x,
-          y2: target.y,
-          life: 0.22
-        });
-        lasers.push({
-          x1: canvas.width / 2 + 10,
-          y1: canvas.height - 26,
-          x2: target.x,
-          y2: target.y,
-          life: 0.22
-        });
+      // ตัวลำยานหลัก
+      ctx.fillStyle = "#7dd3fc";
+      ctx.beginPath();
+      ctx.moveTo(0, -20);
+      ctx.lineTo(-10, 10);
+      ctx.lineTo(10, 10);
+      ctx.closePath();
+      ctx.fill();
 
-        const burstColor = target.isBonus ? "#f472b6" : "#38bdf8";
-        createExplosion(target.x, target.y, burstColor);
-        addPopup(
-          target.x,
-          target.y - 12,
-          target.isBonus ? `+${gained} โบนัส!` : `+${gained}`,
-          target.isBonus ? "#f472b6" : "#4ade80"
-        );
+      // ห้องนักบิน
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.ellipse(0, -3, 3.5, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
 
-        if (target.isBonus && selectedMode === "normal" && hp < 5) {
-          hp += 1;
-          addPopup(target.x, target.y - 32, "+1 HP", "#38bdf8");
-        }
+      ctx.restore();
+    }
 
-        score += gained;
-        kills += 1;
-        totalChars += target.word.length;
-        enemies.splice(matchedIndex, 1);
+    function drawEnemyShip(e, isMatching) {
+      ctx.save();
+      ctx.translate(e.x, e.y);
 
-        typingInput.value = "";
-        updateHUD();
-        playBeep(620 + Math.min(400, combo * 35), 0.09, "triangle", 0.1);
+      const accent = isMatching ? "#facc15" : e.color;
 
-        if (enemies.length === 0) {
-          spawnEnemy();
-        }
-      }
-    });
+      // อัญมณี/ไฟสัญลักษณ์ด้านบนยานศัตรู
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.moveTo(0, -24);
+      ctx.lineTo(7, -16);
+      ctx.lineTo(0, -8);
+      ctx.lineTo(-7, -16);
+      ctx.closePath();
+      ctx.fill();
+
+      // ปีกยานศัตรู
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-26, -4);
+      ctx.lineTo(0, -10);
+      ctx.lineTo(26, -4);
+      ctx.lineTo(16, 6);
+      ctx.lineTo(-16, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // ตัวลำและป้อมปืนล่าง
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.moveTo(-9, 6);
+      ctx.lineTo(9, 6);
+      ctx.lineTo(0, 15);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
 
     function gameLoop(timestamp) {
       if (!isPlaying) return;
 
       const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
       lastTimestamp = timestamp;
+      const timeSec = timestamp / 1000;
 
       if (selectedMode === "timed") {
         secondAccum += dt;
@@ -722,7 +979,7 @@
       }
 
       spawnTimer += dt;
-      const interval = Math.max(1.05, 2.45 - kills * 0.04);
+      const interval = Math.max(1.3, 2.9 - wave * 0.15);
       if (spawnTimer >= interval) {
         spawnTimer = 0;
         spawnEnemy();
@@ -731,31 +988,13 @@
       ctx.save();
       if (shakeTimer > 0) {
         shakeTimer -= dt;
-        const mag = 6;
+        const mag = 5;
         ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
       }
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // กริดอวกาศจางๆ
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
-      ctx.lineWidth = 1;
-      const gridSize = 48;
-      const gridOffset = ((timestamp * 0.02) % gridSize);
-      for (let gx = 0; gx <= canvas.width; gx += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(gx, 0);
-        ctx.lineTo(gx, canvas.height);
-        ctx.stroke();
-      }
-      for (let gy = gridOffset; gy <= canvas.height; gy += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(0, gy);
-        ctx.lineTo(canvas.width, gy);
-        ctx.stroke();
-      }
-
-      // ดาวในฉากหลัง
+      // ดาวในฉากอวกาศ
       for (const s of stars) {
         s.y += s.speed * dt;
         if (s.y > canvas.height) {
@@ -768,24 +1007,10 @@
         ctx.fill();
       }
 
-      // ยานรบด้านล่าง
-      const shipX = canvas.width / 2;
-      const shipY = canvas.height - 24;
-      ctx.fillStyle = "#38bdf8";
-      ctx.beginPath();
-      ctx.moveTo(shipX, shipY - 22);
-      ctx.lineTo(shipX - 18, shipY + 12);
-      ctx.lineTo(shipX, shipY + 5);
-      ctx.lineTo(shipX + 18, shipY + 12);
-      ctx.closePath();
-      ctx.fill();
+      // ยานอวกาศของผู้เล่นด้านล่าง
+      drawPlayerShip(canvas.width / 2, canvas.height - 24, timeSec);
 
-      ctx.fillStyle = "#bae6fd";
-      ctx.beginPath();
-      ctx.arc(shipX, shipY - 3, 5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // ลำแสงเลเซอร์คู่
+      // ลำแสงยิง
       for (let i = lasers.length - 1; i >= 0; i--) {
         const l = lasers[i];
         l.life -= dt;
@@ -794,14 +1019,14 @@
           continue;
         }
         ctx.strokeStyle = `rgba(125, 211, 252, ${Math.min(1, l.life * 4.5)})`;
-        ctx.lineWidth = 3.5;
+        ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(l.x1, l.y1);
         ctx.lineTo(l.x2, l.y2);
         ctx.stroke();
       }
 
-      // สะเก็ดระเบิด
+      // เอฟเฟกต์ระเบิด
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx * dt;
@@ -814,14 +1039,14 @@
         ctx.fillStyle = p.color;
         ctx.globalAlpha = Math.max(0, p.life * 2);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
       }
 
-      // คำศัพท์ตกและกล่องศัตรู
-      const currentTyped = typingInput.value.trim();
-      ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
+      // ยานอวกาศศัตรูและคำศัพท์
+      const cleanTyped = currentTyped.trim();
+      ctx.font = "bold 14px 'Segoe UI', Tahoma, sans-serif";
       ctx.textAlign = "center";
 
       for (let i = enemies.length - 1; i >= 0; i--) {
@@ -831,9 +1056,9 @@
         if (e.y >= canvas.height - 34) {
           enemies.splice(i, 1);
           combo = 0;
+          shakeTimer = 0.25;
           createExplosion(e.x, canvas.height - 34, "#ef4444");
           addPopup(e.x, canvas.height - 46, "-1 HP", "#f87171");
-          shakeTimer = 0.25;
           updateHUD();
           playBeep(150, 0.2, "sawtooth", 0.08);
 
@@ -842,69 +1067,25 @@
             updateHUD();
             if (hp <= 0) {
               ctx.restore();
-              endGame("ฐานป้องกันถูกทำลายแล้ว!");
+              endGame("ยานอวกาศถูกทำลายแล้ว!");
               return;
             }
           }
           continue;
         }
 
-        const textWidth = ctx.measureText(e.word).width;
-        const boxW = textWidth + 26;
-        const boxH = 34;
-        const isMatching = currentTyped.length > 0 && e.word.startsWith(currentTyped);
+        const isMatching = cleanTyped.length > 0 && e.word.startsWith(cleanTyped);
+        drawEnemyShip(e, isMatching);
 
-        let borderColor = "#38bdf8";
-        if (e.tier === "medium") borderColor = "#a855f7";
-        if (e.tier === "hard") borderColor = "#f97316";
-        if (e.isBonus) borderColor = "#f472b6";
-        if (isMatching) borderColor = "#facc15";
-
-        ctx.fillStyle = isMatching
-          ? "rgba(14, 165, 233, 0.35)"
-          : e.isBonus
-          ? "rgba(88, 28, 135, 0.75)"
-          : "rgba(15, 23, 42, 0.92)";
-        ctx.strokeStyle = borderColor;
-        ctx.lineWidth = isMatching || e.isBonus ? 2.5 : 1.5;
-
-        ctx.beginPath();
-        ctx.roundRect(e.x - boxW / 2, e.y - boxH / 2, boxW, boxH, 8);
-        ctx.fill();
-        ctx.stroke();
-
-        if (e.isBonus) {
-          ctx.font = "bold 11px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillStyle = "#f9a8d4";
-          ctx.fillText("★ โบนัส", e.x, e.y - boxH / 2 - 5);
-          ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
-        }
-
-        if (isMatching) {
-          const matchedPart = e.word.slice(0, currentTyped.length);
-          const restPart = e.word.slice(currentTyped.length);
-          const totalW = ctx.measureText(e.word).width;
-          const startX = e.x - totalW / 2;
-
-          ctx.textAlign = "left";
-          ctx.fillStyle = "#facc15";
-          ctx.fillText(matchedPart, startX, e.y + 6);
-
-          const matchedW = ctx.measureText(matchedPart).width;
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(restPart, startX + matchedW, e.y + 6);
-          ctx.textAlign = "center";
-        } else {
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(e.word, e.x, e.y + 6);
-        }
+        ctx.fillStyle = isMatching ? "#fde047" : "#f8fafc";
+        ctx.fillText(e.word, e.x, e.y + 28);
       }
 
-      // ตัวเลขเด้งคะแนน / แจ้งเตือน
-      ctx.font = "bold 16px 'Segoe UI', Tahoma, sans-serif";
+      // ตัวเลขลอยขึ้น
+      ctx.font = "bold 14px 'Segoe UI', Tahoma, sans-serif";
       for (let i = popups.length - 1; i >= 0; i--) {
         const pop = popups[i];
-        pop.y -= 35 * dt;
+        pop.y -= 32 * dt;
         pop.life -= dt;
         if (pop.life <= 0) {
           popups.splice(i, 1);
@@ -922,5 +1103,3 @@
   </script>
 </body>
 </html>
-
-
