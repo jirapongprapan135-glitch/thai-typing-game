@@ -65,6 +65,10 @@
       color: #38bdf8;
     }
 
+    .badge.combo-badge span {
+      color: #facc15;
+    }
+
     .icon-btn {
       background: #334155;
       color: #f8fafc;
@@ -121,16 +125,20 @@
       font-size: 14px;
     }
 
-    #btn-focus {
+    .bar-btn {
       background: #0284c7;
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .bar-btn.clear-btn {
+      background: #475569;
     }
 
     .overlay {
@@ -270,6 +278,7 @@
     <div id="hud">
       <div class="hud-group">
         <div class="badge">คะแนน: <span id="hud-score">0</span></div>
+        <div class="badge combo-badge">คอมโบ: <span id="hud-combo">x1</span></div>
         <div class="badge" id="hud-hp-box">พลังชีวิต: <span id="hud-hp">5</span></div>
         <div class="badge" id="hud-time-box" style="display:none;">เวลา: <span id="hud-time">60</span>s</div>
         <div class="badge">ทำลาย: <span id="hud-kills">0</span></div>
@@ -294,7 +303,8 @@
         autocapitalize="off"
         spellcheck="false"
       />
-      <button id="btn-focus" type="button">เปิดคีย์บอร์ด</button>
+      <button id="btn-clear" class="bar-btn clear-btn" type="button">ลบ</button>
+      <button id="btn-focus" class="bar-btn" type="button">คีย์บอร์ด</button>
     </div>
 
     <div id="menu-overlay" class="overlay">
@@ -430,6 +440,7 @@
     const gameoverOverlay = document.getElementById("gameover-overlay");
 
     const hudScore = document.getElementById("hud-score");
+    const hudCombo = document.getElementById("hud-combo");
     const hudHp = document.getElementById("hud-hp");
     const hudHpBox = document.getElementById("hud-hp-box");
     const hudTime = document.getElementById("hud-time");
@@ -441,6 +452,7 @@
     let selectedDiff = "all";
     let isPlaying = false;
     let score = 0;
+    let combo = 0;
     let hp = 5;
     let kills = 0;
     let totalChars = 0;
@@ -458,12 +470,12 @@
     let shakeTimer = 0;
 
     function initStars() {
-      stars = Array.from({ length: 45 }, () => ({
+      stars = Array.from({ length: 55 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 0.8 + Math.random() * 1.8,
-        speed: 12 + Math.random() * 28,
-        alpha: 0.25 + Math.random() * 0.65
+        r: 0.8 + Math.random() * 1.9,
+        speed: 14 + Math.random() * 32,
+        alpha: 0.25 + Math.random() * 0.7
       }));
     }
 
@@ -498,6 +510,11 @@
       });
     });
 
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      typingInput.value = "";
+      typingInput.focus();
+    });
+
     document.getElementById("btn-focus").addEventListener("click", () => {
       typingInput.focus();
     });
@@ -511,53 +528,60 @@
     document.getElementById("btn-start").addEventListener("click", startGame);
     document.getElementById("btn-restart").addEventListener("click", startGame);
 
-    function pickWord() {
-      let pool = [];
-      if (selectedDiff === "easy") pool = WORDS.easy;
-      else if (selectedDiff === "medium") pool = WORDS.medium;
-      else if (selectedDiff === "hard") pool = WORDS.hard;
-      else {
-        if (kills < 8) pool = WORDS.easy;
-        else if (kills < 20) pool = WORDS.medium;
-        else pool = WORDS.hard;
+    function pickWordInfo() {
+      let tier = selectedDiff;
+      if (selectedDiff === "all") {
+        if (kills < 8) tier = "easy";
+        else if (kills < 20) tier = "medium";
+        else tier = "hard";
       }
-      return pool[Math.floor(Math.random() * pool.length)];
+      const pool = WORDS[tier] || WORDS.easy;
+      const word = pool[Math.floor(Math.random() * pool.length)];
+      const isBonus = Math.random() < 0.16;
+      return { word, tier, isBonus };
     }
 
     function spawnEnemy() {
-      const word = pickWord();
-      const margin = 65;
+      const info = pickWordInfo();
+      const margin = 72;
       const x = margin + Math.random() * Math.max(40, canvas.width - margin * 2);
-      const baseSpeed = 32 + Math.min(45, kills * 1.3);
+      const baseSpeed = 30 + Math.min(48, kills * 1.35);
       enemies.push({
-        word,
+        word: info.word,
+        tier: info.tier,
+        isBonus: info.isBonus,
         x,
-        y: -25,
+        y: -26,
         speed: baseSpeed + Math.random() * 14
       });
     }
 
     function createExplosion(x, y, color = "#38bdf8") {
-      for (let i = 0; i < 18; i++) {
-        const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.2;
-        const speed = 65 + Math.random() * 140;
+      for (let i = 0; i < 20; i++) {
+        const angle = (Math.PI * 2 * i) / 20 + Math.random() * 0.2;
+        const speed = 70 + Math.random() * 150;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          life: 0.5,
+          life: 0.55,
           color
         });
       }
     }
 
     function addPopup(x, y, text, color = "#4ade80") {
-      popups.push({ x, y, text, color, life: 0.8 });
+      popups.push({ x, y, text, color, life: 0.85 });
+    }
+
+    function getComboMult() {
+      return 1 + Math.min(4, Math.floor(combo / 3) * 0.5);
     }
 
     function updateHUD() {
       hudScore.textContent = score;
+      hudCombo.textContent = `x${getComboMult().toFixed(1).replace(/\.0$/, "")}`;
       hudHp.textContent = hp;
       hudKills.textContent = kills;
       hudTime.textContent = timeLeft;
@@ -569,6 +593,7 @@
     function startGame() {
           resizeCanvas();
       score = 0;
+      combo = 0;
       hp = 5;
       kills = 0;
       totalChars = 0;
@@ -626,17 +651,39 @@
 
       if (matchedIndex !== -1) {
         const target = enemies[matchedIndex];
-        const gained = target.word.length * 10;
+        combo += 1;
+        const mult = getComboMult();
+        const bonusExtra = target.isBonus ? 50 : 0;
+        const gained = Math.round(target.word.length * 10 * mult) + bonusExtra;
 
         lasers.push({
-          x1: canvas.width / 2,
-          y1: canvas.height - 28,
+          x1: canvas.width / 2 - 10,
+          y1: canvas.height - 26,
           x2: target.x,
           y2: target.y,
           life: 0.22
         });
-        createExplosion(target.x, target.y, "#38bdf8");
-        addPopup(target.x, target.y - 10, `+${gained}`, "#4ade80");
+        lasers.push({
+          x1: canvas.width / 2 + 10,
+          y1: canvas.height - 26,
+          x2: target.x,
+          y2: target.y,
+          life: 0.22
+        });
+
+        const burstColor = target.isBonus ? "#f472b6" : "#38bdf8";
+        createExplosion(target.x, target.y, burstColor);
+        addPopup(
+          target.x,
+          target.y - 12,
+          target.isBonus ? `+${gained} โบนัส!` : `+${gained}`,
+          target.isBonus ? "#f472b6" : "#4ade80"
+        );
+
+        if (target.isBonus && selectedMode === "normal" && hp < 5) {
+          hp += 1;
+          addPopup(target.x, target.y - 32, "+1 HP", "#38bdf8");
+        }
 
         score += gained;
         kills += 1;
@@ -645,7 +692,7 @@
 
         typingInput.value = "";
         updateHUD();
-        playBeep(680, 0.09, "triangle", 0.1);
+        playBeep(620 + Math.min(400, combo * 35), 0.09, "triangle", 0.1);
 
         if (enemies.length === 0) {
           spawnEnemy();
@@ -673,7 +720,7 @@
       }
 
       spawnTimer += dt;
-      const interval = Math.max(1.1, 2.5 - kills * 0.04);
+      const interval = Math.max(1.05, 2.45 - kills * 0.04);
       if (spawnTimer >= interval) {
         spawnTimer = 0;
         spawnEnemy();
@@ -687,6 +734,24 @@
       }
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // กริดอวกาศจางๆ
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+      ctx.lineWidth = 1;
+      const gridSize = 48;
+      const gridOffset = ((timestamp * 0.02) % gridSize);
+      for (let gx = 0; gx <= canvas.width; gx += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, canvas.height);
+        ctx.stroke();
+      }
+      for (let gy = gridOffset; gy <= canvas.height; gy += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(canvas.width, gy);
+        ctx.stroke();
+      }
 
       // ดาวในฉากหลัง
       for (const s of stars) {
@@ -718,7 +783,7 @@
       ctx.arc(shipX, shipY - 3, 5, 0, Math.PI * 2);
       ctx.fill();
 
-      // ลำแสงเลเซอร์
+      // ลำแสงเลเซอร์คู่
       for (let i = lasers.length - 1; i >= 0; i--) {
         const l = lasers[i];
         l.life -= dt;
@@ -727,7 +792,7 @@
           continue;
         }
         ctx.strokeStyle = `rgba(125, 211, 252, ${Math.min(1, l.life * 4.5)})`;
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3.5;
         ctx.beginPath();
         ctx.moveTo(l.x1, l.y1);
         ctx.lineTo(l.x2, l.y2);
@@ -763,9 +828,11 @@
 
         if (e.y >= canvas.height - 34) {
           enemies.splice(i, 1);
+          combo = 0;
           createExplosion(e.x, canvas.height - 34, "#ef4444");
           addPopup(e.x, canvas.height - 46, "-1 HP", "#f87171");
           shakeTimer = 0.25;
+          updateHUD();
           playBeep(150, 0.2, "sawtooth", 0.08);
 
           if (selectedMode === "normal") {
@@ -781,18 +848,35 @@
         }
 
         const textWidth = ctx.measureText(e.word).width;
-        const boxW = textWidth + 24;
+        const boxW = textWidth + 26;
         const boxH = 34;
         const isMatching = currentTyped.length > 0 && e.word.startsWith(currentTyped);
 
-        ctx.fillStyle = isMatching ? "rgba(14, 165, 233, 0.35)" : "rgba(15, 23, 42, 0.9)";
-        ctx.strokeStyle = isMatching ? "#facc15" : "#38bdf8";
-        ctx.lineWidth = isMatching ? 2.5 : 1.5;
+        let borderColor = "#38bdf8";
+        if (e.tier === "medium") borderColor = "#a855f7";
+        if (e.tier === "hard") borderColor = "#f97316";
+        if (e.isBonus) borderColor = "#f472b6";
+        if (isMatching) borderColor = "#facc15";
+
+        ctx.fillStyle = isMatching
+          ? "rgba(14, 165, 233, 0.35)"
+          : e.isBonus
+          ? "rgba(88, 28, 135, 0.75)"
+          : "rgba(15, 23, 42, 0.92)";
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = isMatching || e.isBonus ? 2.5 : 1.5;
 
         ctx.beginPath();
         ctx.roundRect(e.x - boxW / 2, e.y - boxH / 2, boxW, boxH, 8);
         ctx.fill();
         ctx.stroke();
+
+        if (e.isBonus) {
+          ctx.font = "bold 11px 'Segoe UI', Tahoma, sans-serif";
+          ctx.fillStyle = "#f9a8d4";
+          ctx.fillText("★ โบนัส", e.x, e.y - boxH / 2 - 5);
+          ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
+        }
 
         if (isMatching) {
           const matchedPart = e.word.slice(0, currentTyped.length);
