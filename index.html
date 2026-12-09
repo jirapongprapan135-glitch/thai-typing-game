@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Thai Typing Space Shooter - เกมยิงคำศัพท์ภาษาไทย</title>
+  <title>Thai Typing Shooter - เกมฝึกพิมพ์สัมผัสภาษาไทย</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,7 +16,7 @@
 
     html, body {
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       overflow: hidden;
       background: #070b14;
       color: #f8fafc;
@@ -30,7 +30,7 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: radial-gradient(circle at 50% 20%, #111c33 0%, #070b14 80%);
+      background: radial-gradient(circle at 50% 20%, #111a33 0%, #070b14 85%);
     }
 
     /* HUD ด้านบน */
@@ -38,184 +38,105 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 12px;
-      background: rgba(15, 23, 42, 0.9);
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.92);
       border-bottom: 1px solid rgba(56, 189, 248, 0.25);
       z-index: 10;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .badge {
       background: rgba(30, 41, 59, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.25);
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 8px;
       font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      font-weight: 600;
     }
 
-    .badge span.val {
+    .badge span {
       color: #38bdf8;
     }
 
-    .badge.hp span.val { color: #f43f5e; }
-    .badge.time span.val { color: #fbbf24; }
-    .badge.words span.val { color: #34d399; }
-
-    #settings-btn {
-      background: #1e293b;
+    #btn-menu {
+      background: #334155;
       color: #f8fafc;
-      border: 1px solid #38bdf8;
-      border-radius: 8px;
+      border: 1px solid #475569;
       padding: 6px 12px;
-      font-size: 14px;
-      font-weight: 700;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    #settings-btn:active {
-      transform: scale(0.95);
+    #btn-menu:active {
+      background: #475569;
     }
 
-    /* พื้นที่สนามรบ */
-    #arena {
+    /* พื้นที่เล่นเกม */
+    #game-area {
       position: relative;
       flex: 1;
       width: 100%;
       overflow: hidden;
     }
 
-    canvas#gameCanvas {
+    canvas {
       display: block;
       width: 100%;
       height: 100%;
     }
 
-    /* แถบแสดงคำเป้าหมายปัจจุบัน */
-    #target-bar {
-      background: rgba(15, 23, 42, 0.95);
-      border-top: 1px solid rgba(56, 189, 248, 0.25);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 6px 12px;
+    /* แถบพิมพ์ด้านล่าง (รองรับมือถือเต็มรูปแบบ) */
+    #input-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-shrink: 0;
-      min-height: 44px;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid rgba(56, 189, 248, 0.3);
+      z-index: 15;
     }
 
-    #target-word-display {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .char-done { color: #34d399; text-shadow: 0 0 8px rgba(52, 211, 153, 0.6); }
-    .char-next { color: #fbbf24; text-decoration: underline; text-shadow: 0 0 10px rgba(251, 191, 36, 0.8); }
-    .char-todo { color: #94a3b8; }
-
-    #finger-hint {
-      font-size: 12px;
-      color: #cbd5e1;
-      background: #1e293b;
-      padding: 4px 10px;
-      border-radius: 20px;
-      border: 1px solid #334155;
-    }
-
-    /* แป้นพิมพ์เกษมณีบนหน้าจอ */
-    #keyboard {
-      background: #0f172a;
-      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-      z-index: 10;
-    }
-
-    .kb-row {
-      display: flex;
-      justify-content: center;
-      gap: 3px;
-      width: 100%;
-    }
-
-    .key {
+    #typing-input {
       flex: 1;
-      max-width: 46px;
-      height: 40px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
       background: #1e293b;
-      color: #f8fafc;
-      font-size: 16px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.05s, background 0.1s;
-    }
-
-    .key .sub {
-      font-size: 9px;
-      color: #94a3b8;
-      position: absolute;
-      top: 2px;
-      right: 3px;
-      line-height: 1;
-    }
-
-    .key:active, .key.pressed {
-      transform: scale(0.92);
-      background: #38bdf8;
-      color: #0f172a;
-    }
-
-    .key.highlight {
-      border: 2px solid #fbbf24;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
-      background: #334155;
-    }
-
-    .key.wide {
-      flex: 1.6;
-      max-width: 78px;
-      font-size: 13px;
-      background: #334155;
-    }
-
-    .key.active-toggle {
-      background: #0284c7;
-      border-color: #38bdf8;
       color: #ffffff;
+      border: 2px solid #38bdf8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 18px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
-    /* สีไกด์นิ้วมือ */
-    .f-pinky-l { border-bottom: 3px solid #f43f5e; }
-    .f-ring-l  { border-bottom: 3px solid #fb923c; }
-    .f-mid-l   { border-bottom: 3px solid #facc15; }
-    .f-idx-l   { border-bottom: 3px solid #4ade80; }
-    .f-idx-r   { border-bottom: 3px solid #2dd4bf; }
-    .f-mid-r   { border-bottom: 3px solid #38bdf8; }
-    .f-ring-r  { border-bottom: 3px solid #818cf8; }
-    .f-pinky-r { border-bottom: 3px solid #e879f9; }
+    #typing-input::placeholder {
+      color: #94a3b8;
+      font-size: 14px;
+    }
 
-    /* หน้าต่าง Overlay (Lobby / Settings / GameOver) */
+    #btn-focus {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* หน้าจอเมนู / จบเกม */
     .overlay {
       position: absolute;
       inset: 0;
@@ -226,150 +147,125 @@
       justify-content: center;
       padding: 16px;
       z-index: 50;
+      overflow-y: auto;
     }
 
-    .hidden {
+    .overlay.hidden {
       display: none !important;
     }
 
-    .panel {
-      width: 100%;
-      max-width: 440px;
-      background: #111827;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+    .card {
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
-      text-align: center;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    .panel h1 {
+    .card h1 {
       font-size: 24px;
+      text-align: center;
       color: #38bdf8;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
-    .panel p.subtitle {
-      font-size: 13px;
+    .card p.subtitle {
+      text-align: center;
       color: #94a3b8;
-      margin-bottom: 16px;
-    }
-
-    .section-label {
-      text-align: left;
       font-size: 13px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin: 12px 0 6px;
+      margin-bottom: 18px;
     }
 
-    .grid-options {
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      margin-top: 12px;
+    }
+
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .grid-options.four {
+    .grid-2 {
+      display: grid;
       grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
 
-    .opt-btn {
+    .option-btn {
       background: #1e293b;
-      border: 1px solid #334155;
-      color: #e2e8f0;
-      padding: 10px 6px;
+      border: 2px solid #334155;
+      color: #f8fafc;
       border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn .title {
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
+      display: block;
+      margin-bottom: 3px;
     }
 
-    .opt-btn span.desc {
+    .option-btn .desc {
       font-size: 11px;
-      font-weight: 400;
       color: #94a3b8;
+      display: block;
     }
 
-    .opt-btn.selected {
-      background: rgba(2, 132, 199, 0.3);
+    .option-btn.active {
+      background: rgba(14, 165, 233, 0.18);
       border-color: #38bdf8;
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
 
-    .primary-btn {
+    .start-btn {
       width: 100%;
       margin-top: 18px;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
+      padding: 14px;
       background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #ffffff;
+      border: none;
+      border-radius: 12px;
       font-size: 17px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
     }
 
-    .primary-btn:active {
+    .start-btn:active {
       transform: scale(0.98);
     }
 
-    .secondary-btn {
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px;
-      border: 1px solid #475569;
-      border-radius: 10px;
-      background: #1e293b;
-      color: #f8fafc;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .danger-btn {
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px;
-      border: 1px solid #f43f5e;
-      border-radius: 10px;
-      background: rgba(244, 63, 94, 0.15);
-      color: #fda4af;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .stat-box {
+    .stats-box {
       background: #1e293b;
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       margin: 14px 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
+      text-align: center;
     }
 
-    .stat-item div:first-child {
-      font-size: 12px;
-      color: #94a3b8;
-    }
-
-    .stat-item div:last-child {
-      font-size: 20px;
+    .stat-item .val {
+      font-size: 22px;
       font-weight: 800;
       color: #38bdf8;
     }
 
-    @media (min-width: 768px) {
-      .key { height: 48px; max-width: 58px; font-size: 18px; }
-      .key.wide { max-width: 96px; }
-      #target-word-display { font-size: 26px; }
+    .stat-item .lbl {
+      font-size: 12px;
+      color: #94a3b8;
     }
   </style>
 </head>
@@ -378,690 +274,510 @@
     <!-- แถบสถานะด้านบน -->
     <div id="hud">
       <div class="hud-group">
-        <div class="badge">คะแนน <span class="val" id="hud-score">0</span></div>
-        <div class="badge">ด่าน <span class="val" id="hud-wave">1</span></div>
-        <div class="badge hp" id="hud-hp-box">พลัง <span class="val" id="hud-hp">5</span></div>
-        <div class="badge time hidden" id="hud-time-box">เวลา <span class="val" id="hud-time">60</span>s</div>
+        <div class="badge">คะแนน: <span id="hud-score">0</span></div>
+        <div class="badge" id="hud-hp-box">พลังชีวิต: <span id="hud-hp">5</span></div>
+        <div class="badge" id="hud-time-box" style="display:none;">เวลา: <span id="hud-time">60</span>s</div>
+        <div class="badge">ทำลายแล้ว: <span id="hud-kills">0</span></div>
       </div>
-      <div class="hud-group">
-        <div class="badge words">เหลือ <span class="val" id="hud-remain">180</span></div>
-        <button id="settings-btn" type="button">⚙️ ตั้งค่า</button>
-      </div>
+      <button id="btn-menu" type="button">เมนูหลัก</button>
     </div>
 
-    <!-- สนามรบอวกาศ -->
-    <div id="arena">
-      <canvas id="gameCanvas"></canvas>
+    <!-- พื้นที่แคนวาส -->
+    <div id="game-area">
+      <canvas id="game-canvas"></canvas>
     </div>
 
-    <!-- แถบแสดงคำเป้าหมายและไกด์นิ้ว -->
-    <div id="target-bar">
-      <div id="target-word-display"><span class="char-todo">รอคำศัพท์...</span></div>
-      <div id="finger-hint">พร้อมพิมพ์</div>
+    <!-- ช่องพิมพ์สำหรับมือถือและคอม -->
+    <div id="input-bar">
+      <input
+        type="text"
+        id="typing-input"
+        placeholder="แตะที่นี่แล้วพิมพ์คำศัพท์ที่ตกลงมา..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+      <button id="btn-focus" type="button">เปิดคีย์บอร์ด</button>
     </div>
 
-    <!-- แป้นพิมพ์เกษมณี -->
-    <div id="keyboard"></div>
-
-    <!-- หน้าล็อบบี้ (Lobby Screen) -->
-    <div id="lobby-overlay" class="overlay">
-      <div class="panel">
+    <!-- หน้าเมนูหลัก -->
+    <div id="menu-overlay" class="overlay">
+      <div class="card">
         <h1>🚀 Thai Typing Shooter</h1>
         <p class="subtitle">ฝึกพิมพ์สัมผัสภาษาไทย เล่นได้ทั้งมือถือและคอมพิวเตอร์</p>
 
-        <div class="section-label">1. เลือกโหมดการเล่น</div>
-        <div class="grid-options" id="mode-options">
-          <button type="button" class="opt-btn selected" data-mode="standard">
-            <span>⚔️ โหมดปกติ</span>
+        <div class="section-title">1. เลือกโหมดการเล่น</div>
+        <div class="grid-3" id="mode-group">
+          <button type="button" class="option-btn active" data-mode="normal">
+            <span class="title">⚔️ โหมดปกติ</span>
             <span class="desc">ป้องกันฐาน 5 HP</span>
           </button>
-          <button type="button" class="opt-btn" data-mode="chill">
-            <span>☕ ฝึกพิมพ์ชิล</span>
-            <span class="desc">ไม่เสียพลังชีวิต</span>
+          <button type="button" class="option-btn" data-mode="practice">
+            <span class="title">🎯 ฝึกพิมพ์ชิล</span>
+            <span class="desc">ไม่มีลดพลังชีวิต</span>
           </button>
-          <button type="button" class="opt-btn" data-mode="time">
-            <span>⏱️ จับเวลา 60 วิ</span>
+          <button type="button" class="option-btn" data-mode="timed">
+            <span class="title">⏱️ จับเวลา 60 วิ</span>
             <span class="desc">ทำคะแนนสูงสุด</span>
           </button>
         </div>
 
-        <div class="section-label">2. เลือกระดับคำศัพท์ (คลัง 180 คำ)</div>
-        <div class="grid-options four" id="diff-options">
-          <button type="button" class="opt-btn selected" data-diff="progressive">
-            <span>📈 ไล่ระดับ (180 คำ)</span>
+        <div class="section-title">2. เลือกระดับคำศัพท์</div>
+        <div class="grid-2" id="diff-group">
+          <button type="button" class="option-btn active" data-diff="all">
+            <span class="title">🎲 ไล่ระดับ</span>
             <span class="desc">ง่าย → ปานกลาง → ยาก</span>
           </button>
-          <button type="button" class="opt-btn" data-diff="easy">
-            <span>🌱 ง่าย (60 คำ)</span>
+          <button type="button" class="option-btn" data-diff="easy">
+            <span class="title">🌱 ง่าย</span>
             <span class="desc">คำสั้น พิมพ์คล่องมือ</span>
           </button>
-          <button type="button" class="opt-btn" data-diff="medium">
-            <span>⚡ ปานกลาง (60 คำ)</span>
+          <button type="button" class="option-btn" data-diff="medium">
+            <span class="title">⚡ ปานกลาง</span>
             <span class="desc">วรรณยุกต์ครบ</span>
           </button>
-          <button type="button" class="opt-btn" data-diff="hard">
-            <span>🔥 ยาก (60 คำ)</span>
-            <span class="desc">คำยาว + กด Shift บ่อย</span>
+          <button type="button" class="option-btn" data-diff="hard">
+            <span class="title">🔥 ยาก</span>
+            <span class="desc">คำยาว + อักษรซับซ้อน</span>
           </button>
         </div>
 
-        <button type="button" id="start-game-btn" class="primary-btn">▶ เริ่มเกมเลย</button>
+        <button type="button" id="btn-start" class="start-btn">▶ เริ่มเกมเลย</button>
       </div>
     </div>
 
-    <!-- หน้าต่างตั้งค่า (Settings Modal) -->
-    <div id="settings-overlay" class="overlay hidden">
-      <div class="panel">
-        <h1>⚙️ ตั้งค่าเกม</h1>
-        <p class="subtitle">ปรับแต่งการควบคุมและเสียงระหว่างเล่น</p>
-
-        <button type="button" id="toggle-sound-btn" class="secondary-btn">🔊 เสียงเอฟเฟกต์: เปิด</button>
-        <button type="button" id="toggle-autoshift-btn" class="secondary-btn">✨ Auto-Shift มือถือ: เปิด</button>
-        <button type="button" id="resume-btn" class="primary-btn">▶ เล่นต่อ</button>
-        <button type="button" id="restart-btn" class="secondary-btn">🔄 เริ่มรอบใหม่</button>
-        <button type="button" id="back-lobby-btn" class="danger-btn">🏠 กลับล็อบบี้</button>
-      </div>
-    </div>
-
-    <!-- หน้าต่างจบเกม (Game Over Modal) -->
+    <!-- หน้าสรุปผลจบเกม -->
     <div id="gameover-overlay" class="overlay hidden">
-      <div class="panel">
-        <h1 id="go-title">จบการฝึกซ้อม!</h1>
-        <p class="subtitle" id="go-sub">สรุปผลการพิมพ์ของคุณ</p>
+      <div class="card">
+        <h1 id="gameover-title">💥 จบเกมแล้ว!</h1>
+        <p class="subtitle" id="gameover-sub">สรุปผลการฝึกพิมพ์ของคุณ</p>
 
-        <div class="stat-box">
+        <div class="stats-box">
           <div class="stat-item">
-            <div>คะแนนรวม</div>
-            <div id="go-score">0</div>
+            <div class="val" id="end-score">0</div>
+            <div class="lbl">คะแนนรวม</div>
           </div>
           <div class="stat-item">
-            <div>ยิงทำลายได้</div>
-            <div id="go-kills">0 คำ</div>
+            <div class="val" id="end-kills">0</div>
+            <div class="lbl">คำที่พิมพ์สำเร็จ</div>
           </div>
           <div class="stat-item">
-            <div>ความแม่นยำ</div>
-            <div id="go-acc">100%</div>
+            <div class="val" id="end-chars">0</div>
+            <div class="lbl">ตัวอักษรที่พิมพ์</div>
           </div>
           <div class="stat-item">
-            <div>ถึงด่านที่</div>
-            <div id="go-wave">1</div>
+            <div class="val" id="end-cpm">0</div>
+            <div class="lbl">ความเร็ว (ตัว/นาที)</div>
           </div>
         </div>
 
-        <button type="button" id="go-restart-btn" class="primary-btn">🔄 เล่นอีกครั้ง</button>
-        <button type="button" id="go-lobby-btn" class="secondary-btn">🏠 กลับล็อบบี้</button>
+        <button type="button" id="btn-restart" class="start-btn">🔄 เล่นอีกครั้ง</button>
       </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      /* =========================================================
-         1. คลังคำศัพท์ภาษาไทย 180 คำ (แบ่ง 3 ระดับ ระดับละ 60 คำ)
-         ========================================================= */
-      const WORD_BANK = {
-        easy: [
-          "กาแฟ", "ทะเล", "ดวงดาว", "ความรัก", "ข้าวผัด", "ต้มยำ", "ทุเรียน", "จักรยาน", "โรงเรียน", "บ้านเรือน",
-          "ท้องฟ้า", "สายลม", "แสงแดด", "ก้อนเมฆ", "สายฝน", "แม่น้ำ", "ภูเขา", "ต้นไม้", "ดอกไม้", "ใบไม้",
-          "ผลไม้", "มะม่วง", "แตงโม", "สับปะรด", "มะพร้าว", "กล้วยหอม", "ส้มโอ", "มังคุด", "ลำไย", "ลิ้นจี่",
-          "อาหาร", "น้ำดื่ม", "ขนมปัง", "ไอศกรีม", "ช็อกโกแลต", "น่ารัก", "สดใส", "ร่าเริง", "ยิ้มแย้ม", "ใจดี",
-          "เพื่อนรัก", "ครอบครัว", "คุณพ่อ", "คุณแม่", "พี่น้อง", "ความสุข", "ความฝัน", "ความหวัง", "กำลังใจ", "รอยยิ้ม",
-          "หนังสือ", "ดินสอ", "ปากกา", "ยางลบ", "ไม้บรรทัด", "กระเป๋า", "นาฬิกา", "แว่นตา", "รองเท้า", "เสื้อผ้า"
-        ],
-        medium: [
-          "ความคิด", "ประชุม", "วินัย", "ตรวจสอบ", "ทุจริต", "พร้อมเพรียง", "เทคโนโลยี", "ประชาธิปไตย", "เศรษฐกิจ", "สังคมไทย",
-          "วัฒนธรรม", "ประเพณี", "สิ่งแวดล้อม", "พลังงาน", "ธรรมชาติ", "การสื่อสาร", "อินเทอร์เน็ต", "คอมพิวเตอร์", "โปรแกรม", "ซอฟต์แวร์",
-          "ฮาร์ดแวร์", "เครือข่าย", "ข้อมูล", "ความปลอดภัย", "รหัสผ่าน", "แอปพลิเคชัน", "สมาร์ทโฟน", "นวัตกรรม", "ความคิดสร้างสรรค์", "แรงบันดาลใจ",
-          "เป้าหมาย", "ความสำเร็จ", "ความพยายาม", "ความอดทน", "ความรับผิดชอบ", "ความสามัคคี", "ความยุติธรรม", "ความซื่อสัตย์", "ความกตัญญู", "ความเมตตา",
-          "การศึกษา", "การเรียนรู้", "การพัฒนา", "การวางแผน", "การจัดการ", "การบริหาร", "การตลาด", "การลงทุน", "การออมเงิน", "การท่องเที่ยว",
-          "สุขภาพ", "ออกกำลังกาย", "โภชนาการ", "การพักผ่อน", "ความสมดุล", "ความมั่นคง", "ความก้าวหน้า", "โอกาสทอง", "ประสบการณ์", "อนาคต"
-        ],
-        hard: [
-          "อิสรภาพ", "อัจฉริยะ", "ประสิทธิภาพ", "รัฐธรรมนูญ", "ปัญญาประดิษฐ์", "สถาปัตยกรรม", "ปรากฏการณ์", "เอกลักษณ์", "วิวัฒนาการ", "เสถียรภาพ",
-          "บูรณาการ", "ศักยภาพ", "ยุทธศาสตร์", "วิสัยทัศน์", "พันธกิจ", "ธรรมาภิบาล", "นิติธรรม", "อธิปไตย", "เสรีภาพ", "ภราดรภาพ",
-          "มนุษยธรรม", "จริยธรรม", "คุณธรรม", "ศีลธรรม", "มโนธรรม", "กตัญญูกตเวที", "วิจารณญาณ", "ปฏิภาณไหวพริบ", "อัตลักษณ์", "สุนทรียภาพ",
-          "วิทยาศาสตร์", "คณิตศาสตร์", "ฟิสิกส์", "เคมีภัณฑ์", "ชีววิทยา", "ดาราศาสตร์", "ภูมิศาสตร์", "ประวัติศาสตร์", "โบราณคดี", "มานุษยวิทยา",
-          "จิตวิทยา", "ปรัชญา", "เศรษฐศาสตร์", "รัฐศาสตร์", "นิติศาสตร์", "แพทยศาสตร์", "เภสัชศาสตร์", "วิศวกรรมศาสตร์", "เกษตรศาสตร์", "ศึกษาศาสตร์",
-          "อุตสาหกรรม", "เกษตรกรรม", "พาณิชยกรรม", "หัตถกรรม", "ศิลปกรรม", "วรรณกรรม", "สถาปนิก", "วิศวกร", "นักวิจัย", "ผู้ประกอบการ"
-        ]
-      };
+    // คลังคำศัพท์ภาษาไทย
+    const WORDS = {
+      easy: [
+        "กา", "ตา", "มา", "นา", "ขา", "ยา", "ดี", "มี", "สี", "ปี",
+        "ดู", "ปู", "หู", "งู", "รู", "ใจ", "ไป", "ใน", "ใบ", "ใส",
+        "คน", "ฝน", "บน", "จน", "ทน", "กิน", "บิน", "ดิน", "หิน", "สิน",
+        "รัก", "พัก", "ตัก", "ผัก", "ชัก", "บ้าน", "ร้าน", "จาน", "งาน", "นาน",
+        "เดิน", "เกิน", "เงิน", "เชิญ", "เพลิน", "สวย", "รวย", "ช่วย", "ด้วย", "มวย",
+        "แมว", "แก้ว", "แล้ว", "แถว", "แนว", "น้ำ", "ช้ำ", "ย้ำ", "ล้ำ", "ซ้ำ"
+      ],
+      medium: [
+        "โรงเรียน", "ความรู้", "ความสุข", "ความรัก", "ทำงาน", "กำลังใจ", "เพื่อนร่วมงาน", "ประเทศไทย", "ภาษาไทย", "ท่องเที่ยว",
+        "อาหารเช้า", "ออกกำลัง", "สุขภาพดี", "ธรรมชาติ", "ท้องทะเล", "ภูเขาสูง", "แสงแดด", "สายฝน", "ท้องฟ้า", "ดวงดาว",
+        "หนังสือ", "ดินสอ", "ปากกา", "สมุดโน้ต", "กระเป๋า", "นาฬิกา", "โทรศัพท์", "คอมพิวเตอร์", "อินเทอร์เน็ต", "หน้าต่าง",
+        "ประตูบ้าน", "ห้องนอน", "ห้องครัว", "สวนดอกไม้", "ต้นไม้ใหญ่", "ความพยายาม", "ความสำเร็จ", "อนาคต", "ปัจจุบัน", "อดีต",
+        "รอยยิ้ม", "เสียงหัวเราะ", "มิตรภาพ", "ครอบครัว", "พี่น้อง", "คุณครู", "นักเรียน", "นักศึกษา", "วิศวกร", "โปรแกรมเมอร์"
+      ],
+      hard: [
+        "อิเล็กทรอนิกส์", "เทคโนโลยี", "ประสิทธิภาพ", "ประสบการณ์", "รับผิดชอบ", "พัฒนาตนเอง", "สร้างสรรค์", "วิทยาศาสตร์", "คณิตศาสตร์", "ประวัติศาสตร์",
+        "สิ่งแวดล้อม", "เศรษฐกิจ", "อุตสาหกรรม", "การสื่อสาร", "ความปลอดภัย", "ความยุติธรรม", "ประชาธิปไตย", "เอกลักษณ์", "วัฒนธรรม", "ประเพณีไทย",
+        "อัตโนมัติ", "ไมโครคอนโทรลเลอร์", "วงจรไฟฟ้า", "พลังงานสะอาด", "ปัญญาประดิษฐ์", "ฐานข้อมูล", "อัลกอริทึม", "การเขียนโปรแกรม", "ระบบปฏิบัติการ", "เครือข่ายไร้สาย",
+        "ความสามัคคี", "เสียสละ", "กตัญญูกตเวที", "สุภาพเรียบร้อย", "ความอดทน", "มุ่งมั่นตั้งใจ", "วิเคราะห์ปัญหา", "แก้ไขสถานการณ์", "วางแผนงาน", "บริหารจัดการ"
+      ]
+    };
 
-      /* =========================================================
-         2. โครงสร้างแป้นพิมพ์เกษมณี & การจับคู่ปุ่มอังกฤษ -> ไทย
-         ========================================================= */
-      const KEYBOARD_ROWS = [
-        [
-          { n: "ๅ", s: "+", e: "1", f: "f-pinky-l", fn: "ก้อยซ้าย" },
-          { n: "/", s: "๑", e: "2", f: "f-pinky-l", fn: "ก้อยซ้าย" },
-          { n: "-", s: "๒", e: "3", f: "f-ring-l",  fn: "นางซ้าย" },
-          { n: "ภ", s: "๓", e: "4", f: "f-mid-l",   fn: "กลางซ้าย" },
-          { n: "ถ", s: "๔", e: "5", f: "f-idx-l",   fn: "ชี้ซ้าย" },
-          { n: "ุ", s: "ู", e: "6", f: "f-idx-l",   fn: "ชี้ซ้าย" },
-          { n: "ึ", s: "฿", e: "7", f: "f-idx-r",   fn: "ชี้ขวา" },
-          { n: "ค", s: "๕", e: "8", f: "f-idx-r",   fn: "ชี้ขวา" },
-          { n: "ต", s: "๖", e: "9", f: "f-mid-r",   fn: "กลางขวา" },
-          { n: "จ", s: "๗", e: "0", f: "f-ring-r",  fn: "นางขวา" },
-          { n: "ข", s: "๘", e: "-", f: "f-pinky-r", fn: "ก้อยขวา" },
-          { n: "ช", s: "๙", e: "=", f: "f-pinky-r", fn: "ก้อยขวา" }
-        ],
-        [
-          { n: "ๆ", s: "๐", e: "q", f: "f-pinky-l", fn: "ก้อยซ้าย" },
-          { n: "ไ", s: "\"", e: "w", f: "f-ring-l", fn: "นางซ้าย" },
-          { n: "ำ", s: "ฎ", e: "e", f: "f-mid-l",   fn: "กลางซ้าย" },
-          { n: "พ", s: "ฑ", e: "r", f: "f-idx-l",   fn: "ชี้ซ้าย" },
-          { n: "ะ", s: "ธ", e: "t", f: "f-idx-l",   fn: "ชี้ซ้าย" },
-          { n: "ั", s: "ํ", e: "y", f: "f-idx-r",   fn: "ชี้ขวา" },
-          { n: "ี", s: "๊", e: "u", f: "f-idx-r",   fn: "ชี้ขวา" },
-          { n: "ร", s: "ณ", e: "i", f: "f-mid-r",   fn: "กลางขวา" },
-          { n: "น", s: "ฯ", e: "o", f: "f-ring-r",  fn: "นางขวา" },
-          { n: "ย", s: "ญ", e: "p", f: "f-pinky-r", fn: "ก้อยขวา" },
-          { n: "บ", s: "ฐ", e: "[", f: "f-pinky-r", fn: "ก้อยขวา" },
-          { n: "ล", s: ",", e: "]", f: "f-pinky-r", fn: "ก้อยขวา" }
-        ],
-        [
-          { n: "ฟ", s: "ฤ", e: "a", f: "f-pinky-l", fn: "ก้อยซ้าย" },
-          { n: "ห", s: "ฆ", e: "s", f: "f-ring-l",  fn: "นางซ้าย" },
-          { n: "ก", s: "ฏ", e: "d", f: "f-mid-l",   fn: "กลางซ้าย" },
-          { n: "ด", s: "โ", e: "f", f: "f-idx-l",   fn: "ชี้ซ้าย" },
-          { n: "เ", s: "ฌ", e: "g", f: "f-idx-l",   fn: "ชี้ซ้าย" },
-          { n: "้", s: "็", e: "h", f: "f-idx-r",   fn: "ชี้ขวา" },
-          { n: "่", s: "๋", e: "j", f: "f-idx-r",   fn: "ชี้ขวา" },
-          { n: "า", s: "ษ", e: "k", f: "f-mid-r",   fn: "กลางขวา" },
-          { n: "ส", s: "ศ", e: "l", f: "f-ring-r",  fn: "นางขวา" },
-          { n: "ว", s: "ซ", e: ";", f: "f-pinky-r", fn: "ก้อยขวา" },
-          { n: "ง", s: ".", e: "'", f: "f-pinky-r", fn: "ก้อยขวา" },
-          { n: "ฃ", s: "ฅ", e: "\\", f: "f-pinky-r", fn: "ก้อยขวา" }
-        ],
-        [
-          { type: "shift", label: "⇧ Shift" },
-          { n: "ผ", s: "(", e: "z", f: "f-pinky-l", fn: "ก้อยซ้าย" },
-          { n: "ป", s: ")", e: "x", f: "f-ring-l",  fn: "นางซ้าย" },
-          { n: "แ", s: "ฉ", e: "c", f: "f-mid-l",   fn: "กลางซ้าย" },
-          { n: "อ", s: "ฮ", e: "v", f: "f-idx-l",   fn: "ชี้ซ้าย" },
-          { n: "ิ", s: "ฺ", e: "b", f: "f-idx-l",   fn: "ชี้ซ้าย" },
-          { n: "ื", s: "์", e: "n", f: "f-idx-r",   fn: "ชี้ขวา" },
-          { n: "ท", s: "?", e: "m", f: "f-idx-r",   fn: "ชี้ขวา" },
-          { n: "ม", s: "ฒ", e: ",", f: "f-mid-r",   fn: "กลางขวา" },
-          { n: "ใ", s: "ฬ", e: ".", f: "f-ring-r",  fn: "นางขวา" },
-          { n: "ฝ", s: "ฦ", e: "/", f: "f-pinky-r", fn: "ก้อยขวา" },
-          { type: "autoshift", label: "Auto" }
-        ]
-      ];
-
-      const ENG_TO_THAI = {};
-      const CHAR_META = {};
-      KEYBOARD_ROWS.forEach(row => {
-        row.forEach(k => {
-          if (!k.type) {
-            ENG_TO_THAI[k.e] = k.n;
-            ENG_TO_THAI[k.e.toUpperCase()] = k.s;
-            CHAR_META[k.n] = { shift: false, finger: k.fn, keyObj: k };
-            CHAR_META[k.s] = { shift: true, finger: k.fn, keyObj: k };
-          }
-        });
-      });
-
-/* =========================================================
-         3. ระบบเสียง Web Audio API (ไม่ต้องใช้ไฟล์เสียงภายนอก)
-         ========================================================= */
-      window.onerror = function(msg, url, line) {
-  alert('Error: ' + msg + ' at line ' + line);
-};
-      
-      let audioCtx = null;
-      let soundEnabled = true;
-
-      function unlockAudio() {
+    // ระบบเสียงเบื้องต้น (Web Audio API)
+    let audioCtx = null;
+    function playBeep(freq, duration, type = "sine", vol = 0.08) {
+      try {
         if (!audioCtx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (AudioContext) audioCtx = new AudioContext();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
         }
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
-      }
-
-      function playTone(freq, endFreq, duration, type = "sine", vol = 0.12) {
-        if (!soundEnabled) return;
-        unlockAudio();
         if (!audioCtx) return;
-        try {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
-          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (e) {}
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // ตัวแปร DOM
+    const canvas = document.getElementById("game-canvas");
+    const ctx = canvas.getContext("2d");
+    const typingInput = document.getElementById("typing-input");
+    const menuOverlay = document.getElementById("menu-overlay");
+    const gameoverOverlay = document.getElementById("gameover-overlay");
+
+    const hudScore = document.getElementById("hud-score");
+    const hudHp = document.getElementById("hud-hp");
+    const hudHpBox = document.getElementById("hud-hp-box");
+    const hudTime = document.getElementById("hud-time");
+    const hudTimeBox = document.getElementById("hud-time-box");
+    const hudKills = document.getElementById("hud-kills");
+
+    // สถานะเกม
+    let selectedMode = "normal";
+    let selectedDiff = "all";
+    let isPlaying = false;
+    let score = 0;
+    let hp = 5;
+    let kills = 0;
+    let totalChars = 0;
+    let timeLeft = 60;
+    let startTime = 0;
+
+    let enemies = [];
+    let lasers = [];
+    let particles = [];
+    let spawnTimer = 0;
+    let lastTimestamp = 0;
+    let secondAccum = 0;
+
+    // ปรับขนาด Canvas
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // เลือกโหมดและความยาก (รองรับทั้ง click และ touch)
+    document.querySelectorAll("#mode-group .option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mode-group .option-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMode = btn.dataset.mode;
+      });
+    });
+
+    document.querySelectorAll("#diff-group .option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#diff-group .option-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedDiff = btn.dataset.diff;
+      });
+    });
+
+    // ปุ่มเปิดคีย์บอร์ด
+    document.getElementById("btn-focus").addEventListener("click", () => {
+      typingInput.focus();
+    });
+
+    // ปุ่มเมนูหลัก
+    document.getElementById("btn-menu").addEventListener("click", () => {
+      isPlaying = false;
+      gameoverOverlay.classList.add("hidden");
+      menuOverlay.classList.remove("hidden");
+    });
+
+    // ปุ่มเริ่มเกม / เล่นใหม่
+    document.getElementById("btn-start").addEventListener("click", startGame);
+    document.getElementById("btn-restart").addEventListener("click", startGame);
+
+    function pickWord() {
+      let pool = [];
+      if (selectedDiff === "easy") pool = WORDS.easy;
+      else if (selectedDiff === "medium") pool = WORDS.medium;
+      else if (selectedDiff === "hard") pool = WORDS.hard;
+      else {
+        if (kills < 8) pool = WORDS.easy;
+        else if (kills < 20) pool = WORDS.medium;
+        else pool = WORDS.hard;
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function spawnEnemy() {
+      const word = pickWord();
+      const margin = 65;
+      const x = margin + Math.random() * Math.max(40, canvas.width - margin * 2);
+      const baseSpeed = 32 + Math.min(45, kills * 1.3);
+      enemies.push({
+        word,
+        x,
+        y: -25,
+        speed: baseSpeed + Math.random() * 14,
+        color: "#38bdf8"
+      });
+    }
+
+    function createExplosion(x, y, color = "#38bdf8") {
+      for (let i = 0; i < 14; i++) {
+        const angle = (Math.PI * 2 * i) / 14;
+        const speed = 60 + Math.random() * 120;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 0.45,
+          color
+        });
+      }
+    }
+
+    function updateHUD() {
+      hudScore.textContent = score;
+      hudHp.textContent = hp;
+      hudKills.textContent = kills;
+      hudTime.textContent = timeLeft;
+
+      hudHpBox.style.display = selectedMode === "normal" ? "block" : "none";
+      hudTimeBox.style.display = selectedMode === "timed" ? "block" : "none";
+    }
+
+    function startGame() {
+      resizeCanvas();
+      score = 0;
+      hp = 5;
+      kills = 0;
+      totalChars = 0;
+      timeLeft = 60;
+      enemies = [];
+      lasers = [];
+      particles = [];
+      spawnTimer = 0;
+      secondAccum = 0;
+      startTime = Date.now();
+      isPlaying = true;
+
+      typingInput.value = "";
+      menuOverlay.classList.add("hidden");
+      gameoverOverlay.classList.add("hidden");
+      updateHUD();
+      spawnEnemy();
+
+      setTimeout(() => typingInput.focus(), 50);
+      lastTimestamp = performance.now();
+      requestAnimationFrame(gameLoop);
+    }
+
+    function endGame(reasonText) {
+      isPlaying = false;
+      const elapsedMin = Math.max(0.1, (Date.now() - startTime) / 60000);
+      const cpm = Math.round(totalChars / elapsedMin);
+
+      document.getElementById("gameover-sub").textContent = reasonText;
+      document.getElementById("end-score").textContent = score;
+      document.getElementById("end-kills").textContent = kills;
+      document.getElementById("end-chars").textContent = totalChars;
+      document.getElementById("end-cpm").textContent = cpm;
+
+      gameoverOverlay.classList.remove("hidden");
+      playBeep(180, 0.35, "sawtooth", 0.1);
+    }
+
+    // ตรวจสอบการพิมพ์ผ่าน input (รองรับคีย์บอร์ดภาษาไทยบนมือถือทุกยี่ห้อ)
+    typingInput.addEventListener("input", () => {
+      if (!isPlaying) return;
+      const typed = typingInput.value.trim();
+      if (!typed) return;
+
+      // ค้นหาศัตรูที่ตรงกับคำที่พิมพ์ทั้งหมด (เลือกตัวที่อยู่ต่ำสุดก่อน)
+      let matchedIndex = -1;
+      let lowestY = -Infinity;
+
+      for (let i = 0; i < enemies.length; i++) {
+        if (enemies[i].word === typed && enemies[i].y > lowestY) {
+          lowestY = enemies[i].y;
+          matchedIndex = i;
+        }
       }
 
-      function sfxLaser() { playTone(880, 220, 0.09, "sawtooth", 0.09); }
-      function sfxBoom()  { playTone(160, 42, 0.25, "square", 0.14); }
-      function sfxError() { playTone(140, 110, 0.1, "triangle", 0.1); }
+      if (matchedIndex !== -1) {
+        const target = enemies[matchedIndex];
+        lasers.push({
+          x1: canvas.width / 2,
+          y1: canvas.height - 24,
+          x2: target.x,
+          y2: target.y,
+          life: 0.18
+        });
+        createExplosion(target.x, target.y, "#38bdf8");
 
-      /* =========================================================
-         4. ตัวแปรสถานะเกมและ Shuffle-Bag
-         ========================================================= */
-      const state = {
-        mode: "standard",       // standard | chill | time
-        difficulty: "progressive", // progressive | easy | medium | hard
-        running: false,
-        paused: false,
-        score: 0,
-        wave: 1,
-        hp: 5,
-        timeLeft: 60,
-        kills: 0,
-        hits: 0,
-        misses: 0,
-        shiftActive: false,
-        autoShift: true,
-        bag: [],
-        enemies: [],
-        lasers: [],
-        particles: [],
-        stars: [],
-        spawnTimer: 0,
-        lastTime: 0,
-        timeAccum: 0
-      };
+        score += target.word.length * 10;
+        kills += 1;
+        totalChars += target.word.length;
+        enemies.splice(matchedIndex, 1);
 
-      function refillBag() {
-        let pool = [];
-        if (state.difficulty === "easy") {
-          pool = [...WORD_BANK.easy];
-        } else if (state.difficulty === "medium") {
-          pool = [...WORD_BANK.medium];
-        } else if (state.difficulty === "hard") {
-          pool = [...WORD_BANK.hard];
-        } else {
-          if (state.wave === 1) {
-            pool = [...WORD_BANK.easy];
-          } else if (state.wave === 2) {
-            pool = [...WORD_BANK.easy, ...WORD_BANK.medium];
-          } else {
-            pool = [...WORD_BANK.easy, ...WORD_BANK.medium, ...WORD_BANK.hard];
+        typingInput.value = "";
+        updateHUD();
+        playBeep(680, 0.09, "triangle", 0.1);
+
+        if (enemies.length === 0) {
+          spawnEnemy();
+        }
+      }
+    });
+
+    function gameLoop(timestamp) {
+      if (!isPlaying) return;
+
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      // นับเวลาโหมดจับเวลา
+      if (selectedMode === "timed") {
+        secondAccum += dt;
+        if (secondAccum >= 1) {
+          secondAccum -= 1;
+          timeLeft -= 1;
+          updateHUD();
+          if (timeLeft <= 0) {
+            endGame("หมดเวลา 60 วินาทีแล้ว!");
+            return;
           }
         }
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-        state.bag = pool;
       }
 
-      function nextWord() {
-        if (state.bag.length === 0) refillBag();
-        const word = state.bag.pop();
-        document.getElementById("hud-remain").textContent = state.bag.length;
-        return word;
+      // ปล่อยคำศัพท์ใหม่
+      spawnTimer += dt;
+      const interval = Math.max(1.1, 2.5 - kills * 0.04);
+      if (spawnTimer >= interval) {
+        spawnTimer = 0;
+        spawnEnemy();
       }
 
-      /* =========================================================
-         5. สร้างและอัปเดตแป้นพิมพ์เสมือนบนหน้าจอ
-         ========================================================= */
-      const kbEl = document.getElementById("keyboard");
-      const keyButtons = [];
+      // เคลียร์หน้าจอ
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      function renderKeyboard() {
-        kbEl.innerHTML = "";
-        keyButtons.length = 0;
-
-        KEYBOARD_ROWS.forEach(row => {
-          const rowDiv = document.createElement("div");
-          rowDiv.className = "kb-row";
-
-          row.forEach(item => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-
-            if (item.type === "shift") {
-              btn.className = "key wide" + (state.shiftActive ? " active-toggle" : "");
-              btn.textContent = item.label;
-              btn.addEventListener("pointerdown", e => {
-                e.preventDefault();
-                unlockAudio();
-                state.shiftActive = !state.shiftActive;
-                renderKeyboard();
-              });
-            } else if (item.type === "autoshift") {
-              btn.className = "key wide" + (state.autoShift ? " active-toggle" : "");
-              btn.textContent = item.label;
-              btn.addEventListener("pointerdown", e => {
-                e.preventDefault();
-                unlockAudio();
-                state.autoShift = !state.autoShift;
-                updateAutoShiftUI();
-                syncAutoShiftForTarget();
-              });
-            } else {
-              const displayChar = state.shiftActive ? item.s : item.n;
-              const subChar = state.shiftActive ? item.n : item.s;
-              btn.className = "key " + item.f;
-              btn.dataset.n = item.n;
-              btn.dataset.s = item.s;
-              btn.innerHTML = `<span class="sub">${subChar}</span><span>${displayChar}</span>`;
-
-              btn.addEventListener("pointerdown", e => {
-                e.preventDefault();
-                unlockAudio();
-                const ch = state.shiftActive ? item.s : item.n;
-                btn.classList.add("pressed");
-                setTimeout(() => btn.classList.remove("pressed"), 90);
-                handleCharacterInput(ch);
-              });
-              keyButtons.push(btn);
-            }
-
-            rowDiv.appendChild(btn);
-          });
-
-          kbEl.appendChild(rowDiv);
-        });
-
-        highlightExpectedKey();
-      }
-
-      function getActiveTarget() {
-        if (state.enemies.length === 0) return null;
-        let locked = state.enemies.find(e => e.typed > 0);
-        if (locked) return locked;
-        return state.enemies.reduce((lowest, cur) => (cur.y > lowest.y ? cur : lowest), state.enemies[0]);
-      }
-
-      function syncAutoShiftForTarget() {
-        if (!state.autoShift) return;
-        const target = getActiveTarget();
-        if (!target) return;
-        const nextChar = target.word[target.typed];
-        const meta = CHAR_META[nextChar];
-        if (meta && meta.shift !== state.shiftActive) {
-          state.shiftActive = meta.shift;
-          renderKeyboard();
-        }
-      }
-
-      function highlightExpectedKey() {
-        const target = getActiveTarget();
-        const bar = document.getElementById("target-word-display");
-        const hint = document.getElementById("finger-hint");
-
-        keyButtons.forEach(b => b.classList.remove("highlight"));
-
-        if (!target) {
-          bar.innerHTML = `<span class="char-todo">กำลังส่งยานศัตรู...</span>`;
-          hint.textContent = "เตรียมพร้อม";
-          return;
-        }
-
-        const done = target.word.slice(0, target.typed);
-        const next = target.word[target.typed] || "";
-        const todo = target.word.slice(target.typed + 1);
-
-        bar.innerHTML =
-          `<span class="char-done">${done}</span>` +
-          `<span class="char-next">${next}</span>` +
-          `<span class="char-todo">${todo}</span>`;
-
-        const meta = CHAR_META[next];
-        if (meta) {
-          hint.textContent = (meta.shift ? "⇧ Shift + " : "") + meta.finger;
-          keyButtons.forEach(b => {
-            if (b.dataset.n === next || b.dataset.s === next) {
-              b.classList.add("highlight");
-            }
-          });
-        } else {
-          hint.textContent = "พิมพ์ตัวอักษรถัดไป";
-        }
-      }
-/* ==========================================================
-   6. ระบบ Canvas, การยิงเลเซอร์ และฟิสิกส์ศัตรู
-   ========================================================== */
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
-
-function resizeCanvas() {
-  const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width;
-  canvas.height = rect.height;
-  if (state.stars.length === 0) {
-    for (let i = 0; i < 45; i++) {
-      state.stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.4,
-        s: Math.random() * 18 + 8
-      });
-    }
-  }
-}
-
-function spawnEnemy(x, y, color) {
-  for (let i = 0; i < 14; i++) {
-    const ang = (Math.PI * 2 * i) / 14;
-    const spd = 40 + Math.random() * 60;
-    state.particles.push({
-      x, y,
-      vx: Math.cos(ang) * spd,
-      vy: Math.sin(ang) * spd,
-      r: 0.45,
-      color
-    });
-  }
-}
-
-function handleCharacterInput(ch) {
-  if (!state.running || state.paused) return;
-
-  let target = state.enemies.find(e => e.typed.startsWith(ch));
-  if (!target) {
-    candidates = state.enemies
-      .filter(e => e.word.startsWith(ch))
-      .sort((a, b) => b.y - a.y);
-    if (candidates.length > 0) target = candidates[0];
-  }
-
-  if (target && target.word.startsWith(ch)) {
-    target.typed += ch;
-    state.hits++;
-    sfxLaser();
-
-    const shipX = canvas.width / 2;
-    const shipY = canvas.height - 22;
-    state.lasers.push({
-      x1: shipX,
-      y1: shipY,
-      x2: target.x,
-      y2: target.y,
-      life: 0.12
-    });
-
-    if (target.typed === target.word) {
-      state.score += target.word.length * 10;
-      state.kills++;
-      sfxBoom();
-      spawnEnemy(target.x, target.y, "#38bdf8");
-      state.enemies = state.enemies.filter(e => e !== target);
-
-      if (state.kills % 10 === 0) {
-        state.wave++;
-        if (state.difficulty === "progressive") {
-          if (state.wave > 5) state.difficulty = "hard";
-          else if (state.wave > 3) state.difficulty = "medium";
-        }
-      }
-      if (state.enemies.length === 0) {
-        state.shiftActive = false;
-        renderKeyboard();
-      } else {
-        syncAutoShiftForTarget();
-        highlightExpectedKey();
-      }
-    } else {
-      sfxError();
-      syncAutoShiftForTarget();
-      highlightExpectedKey();
-    }
-  }
-}
-
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Shift") {
-    e.preventDefault();
-    unlockAudio();
-    state.shiftActive = !state.shiftActive;
-    renderKeyboard();
-    syncAutoShiftForTarget();
-    return;
-  }
-  if (!state.running || state.paused) return;
-  if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
-    handleCharacterInput(e.key);
-  }
-});
-
-let animFrame;
-let lastTimeTarget = 0;
-
-function gameLoop(timestamp) {
-  if (!lastTimeTarget) lastTimeTarget = timestamp;
-  const dt = Math.min((timestamp - lastTimeTarget) / 1000, 0.1);
-  lastTimeTarget = timestamp;
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  if (state.running && !state.paused) {
-    state.stars.forEach(s => {
-      s.y += s.s * dt;
-      if (s.y > canvas.height) {
-        s.y = 0;
-        s.x = Math.random() * canvas.width;
-      }
-      ctx.fillStyle = `rgba(255, 255, 255, ${s.r * 0.4})`;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    state.spawnTimer += dt;
-    const interval = Math.max(0.8, 2.8 - (state.wave - 1) * 0.25 - (state.difficulty === "hard" ? 0.6 : 0));
-    if (state.spawnTimer >= interval) {
-      state.spawnTimer = 0;
-      const word = nextWord();
-      const x = 50 + Math.random() * (canvas.width - 100);
-      const baseSpeed = 24 + state.wave * 3;
-      state.enemies.push({
-        word,
-        typed: "",
-        x,
-        y: -24,
-        vy: baseSpeed + Math.random() * 15,
-        targetX: x
-      });
-      syncAutoShiftForTarget();
-      highlightExpectedKey();
-    }
-
-    state.enemies.forEach(e => {
-      e.y += e.vy * dt;
-      ctx.save();
-      ctx.translate(e.x, e.y);
-
-      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-      ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(-42, -14, 84, 28, 6);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.font = "bold 15px 'Segoe UI', sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      const done = e.word.slice(0, e.typed.length);
-      const rest = e.word.slice(e.typed.length);
-
+      // วาดฐานยิงด้านล่าง
+      const shipX = canvas.width / 2;
+      const shipY = canvas.height - 20;
       ctx.fillStyle = "#38bdf8";
-      const doneWidth = ctx.measureText(done).width;
-      ctx.fillText(done, -doneWidth / 2, 0);
-
-      ctx.fillStyle = "#f8fafc";
-      if (e.typed.length > 0) {
-        const totalW = ctx.measureText(e.word).width;
-        ctx.fillText(rest, doneWidth / 2, 0);
-      } else {
-        ctx.fillText(rest, 0, 0);
-      }
-
-      ctx.restore();
-    });
-
-    for (let i = state.enemies.length - 1; i >= 0; i--) {
-      if (state.enemies[i].y > canvas.height + 20) {
-        state.enemies.splice(i, 1);
-        state.hp = Math.max(0, state.hp - 1);
-        state.misses++;
-        updateHUD();
-        sfxError();
-        if (state.hp === 0) {
-          state.running = false;
-          showGameOver();
-        }
-      }
-    }
-
-    if (state.mode === "time") {
-      state.timeLeft = Math.max(0, state.timeLeft - dt);
-      updateHUD();
-      if (state.timeLeft === 0) {
-        state.running = false;
-        showGameOver();
-      }
-    }
-
-    state.lasers.forEach(l => {
-      l.life -= dt;
-      ctx.strokeStyle = `rgba(56, 189, 248, ${Math.max(0, l.life) * 8})`;
-      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(l.x1, l.y1);
-      ctx.lineTo(l.x2, l.y2);
-      ctx.stroke();
-    });
-    state.lasers = state.lasers.filter(l => l.life > 0);
+      ctx.moveTo(shipX, shipY - 18);
+      ctx.lineTo(shipX - 16, shipY + 10);
+      ctx.lineTo(shipX + 16, shipY + 10);
+      ctx.closePath();
+      ctx.fill();
 
-    for (let i = state.particles.length - 1; i >= 0; i--) {
-      const p = state.particles[i];
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.life -= dt;
-      if (p.life <= 0) {
-        state.particles.splice(i, 1);
-      } else {
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.life * 2;
+      // วาดเลเซอร์
+         for (let i = lasers.length - 1; i >= 0; i--) {
+        const l = lasers[i];
+        l.life -= dt;
+        if (l.life <= 0) {
+          lasers.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(56, 189, 248, ${l.life * 5})`;
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.moveTo(l.x1, l.y1);
+        ctx.lineTo(l.x2, l.y2);
+        ctx.stroke();
+      }
+
+      // วาดเอฟเฟกต์ระเบิด
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life * 2);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
         ctx.fill();
         ctx.globalAlpha = 1;
       }
+
+      // อัปเดตและวาดคำศัพท์ศัตรู
+      const currentTyped = typingInput.value.trim();
+      ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
+      ctx.textAlign = "center";
+
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        const e = enemies[i];
+        e.y += e.speed * dt;
+
+        // เช็กว่าตกถึงพื้นล่างหรือยัง
+        if (e.y >= canvas.height - 28) {
+          enemies.splice(i, 1);
+          createExplosion(e.x, canvas.height - 28, "#ef4444");
+          playBeep(150, 0.2, "sawtooth", 0.08);
+
+          if (selectedMode === "normal") {
+            hp -= 1;
+            updateHUD();
+            if (hp <= 0) {
+              endGame("ฐานป้องกันถูกทำลายแล้ว!");
+              return;
+            }
+          }
+          continue;
+        }
+
+        // กล่องคำศัพท์
+        const textWidth = ctx.measureText(e.word).width;
+        const boxW = textWidth + 24;
+        const boxH = 34;
+        const isMatching = currentTyped.length > 0 && e.word.startsWith(currentTyped);
+
+        ctx.fillStyle = isMatching ? "rgba(14, 165, 233, 0.35)" : "rgba(15, 23, 42, 0.88)";
+        ctx.strokeStyle = isMatching ? "#facc15" : "#38bdf8";
+        ctx.lineWidth = isMatching ? 2.5 : 1.5;
+
+        ctx.beginPath();
+        ctx.roundRect(e.x - boxW / 2, e.y - boxH / 2, boxW, boxH, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // ข้อความคำศัพท์ (ไฮไลต์ส่วนที่พิมพ์ตรงแล้วเป็นสีเหลือง)
+        if (isMatching) {
+          const matchedPart = e.word.slice(0, currentTyped.length);
+          const restPart = e.word.slice(currentTyped.length);
+          const totalW = ctx.measureText(e.word).width;
+          const startX = e.x - totalW / 2;
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#facc15";
+          ctx.fillText(matchedPart, startX, e.y + 6);
+
+          const matchedW = ctx.measureText(matchedPart).width;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(restPart, startX + matchedW, e.y + 6);
+          ctx.textAlign = "center";
+        } else {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(e.word, e.x, e.y + 6);
+        }
+      }
+
+      requestAnimationFrame(gameLoop);
     }
-  }
-
-  animFrame = requestAnimationFrame(gameLoop);
-}
-
-animFrame = requestAnimationFrame(gameLoop);
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-})();
-</script>
+  </script>
 </body>
 </html>
